@@ -61,10 +61,17 @@ expeed7-models/
 │   ├── neupro_s_detector_benchmark.json # NeuPro-S 动物/车辆未见测试集评测
 │   ├── wave2_refiners_benchmark.json  # BIRDNP 级联 & FACENP_V2 双任务评测
 │   ├── face_reid_benchmark.json       # 人脸识别与对齐 5 工况 10-Fold 评测
-│   └── charts/
-│       ├── ipu_5models_benchmark.png
-│       ├── neupro_s_detectors_and_birdnp.png
-│       └── face_reid_and_eye_benchmark.png
+│   ├── charts/
+│   │   ├── ipu_5models_benchmark.png
+│   │   ├── neupro_s_detectors_and_birdnp.png
+│   │   └── face_reid_and_eye_benchmark.png
+│   └── visuals/                       # 6 组同图识别视觉对比（Stock vs Opt）
+│       ├── cmp_01_bird_744_birdnp.png
+│       ├── cmp_02_airplane_754.png
+│       ├── cmp_03_people_700.png
+│       ├── cmp_04_animal_740.png
+│       ├── cmp_05_vehicle_750.png
+│       └── cmp_06_facenp_v2_vip_eyes.png
 ├── MANIFEST.json                      # 机器可读全量模型清单
 └── SHA256SUMS.txt                     # 全量文件 SHA-256 校验清单
 ```
@@ -218,7 +225,62 @@ expeed7-models/
 
 ---
 
-### 四、文件校验
+### 四、同图识别视觉对比总览（Stock vs Opt）
+
+以下 6 组同图对比均在独立未见测试集与真实多人场景下直接同图推理渲染，直观展示原厂模型与优化模型在 **常规检测、远距小目标 (`<64px`)、暗光高 ISO、强遮挡/模糊、硬负样本抗误报、多人 VIP 锁人与 `96×64` 高清眼部精定位** 六大维度的实际差异。
+
+| 编号 | 模型 / 套件 | 核心对比维度 | 典型视觉反差 | 全未见测试集关键提升 |
+|---|---|---|---|---|
+| 1 | **鸟类 `PCNNP 744` (`v2`/`v3`) + `BIRDNP 96×64`** | 常规 / `<64px` 小鸟 / 暗光 / 无鸟硬负样本 | 原厂漏鸟身、漏小鸟、把鱼误报 5 框 → `v2`/`v3` 稳锁鸟身+头+眼，`v3`+`BIRDNP` 零误报且 `96×64` 将小鸟眼点误差从 `15.0 → 2.1 px` | 小鸟眼部召回 **`1.0% → 52.5%`**；负样本误报 **`0.94 → 0.05` 框/图（降 18.8×）** |
+| 2 | **飞机 `PCNNP 754`** | 常规 / `<64px` 小飞机 / 暗光 / 强遮挡 | 原厂漏驾驶舱，小飞机/暗场/遮挡全 `0 框` → 优化版机身+机头+驾驶舱全锁 | Clean mAP **`44.1% → 53.5%`**；`<64px` **27×**；暗光 **`+21.8 pp`** |
+| 3 | **人物 `PCNNP 700`** | `<64px` 小人 / 暗光餐厅 / 杂乱遮挡 / 野生动物负样本 | 原厂远景/暗场/遮挡全 `0 框` 且把角马误报为躯干 → 优化版全检出且负样本 `0 误报` | `<64px` **2.6×**；暗光 **`+6.0 pp`**；非人物误报 **`-17.3%`** |
+| 4 | **动物 `PCNNP 740`** | 常规锁眼 / `<64px` 小动物 / 暗场双目 / 滑板人物负样本 | 原厂暗场猫狗 `0 框`、把滑板人误报 2 框 → 优化版暗场左右眼极性全对、负样本 `0 误报` | Clean mAP **`48.9% → 57.4%`**；`<64px` **9.2×**；暗光眼部 **`2.0% → 25.5%` (12.7×)**；误报降 **2.08×** |
+| 5 | **车辆 `PCNNP 750`** | `<64px` 小车 / 暗场列车 / 模糊骑手头盔 / 马术头盔负样本 | 原厂漏小车/暗场火车头/骑行头盔，反把马术骑士误报为摩托头盔 → 优化版锁定真头盔且排除马术误报 | `<64px` **2.9×**；暗光车头 **`+12.1 pp`**；模糊/遮挡头盔 **`0.0% → 7.1%`** |
+| 6 | **人脸 `FACENP_V2`（双头）** | 多人 VIP 定向锁人 + `96×64` 大倾角眼部精定位 | 原厂多人合影错锁旁人、`48×48` 眼点漂出眼眶 → `FACENP_V2` `4/4` 稳锁 VIP，大倾角眼点 NME **`22%–36% → 1.4%–4.8%`** | LFW **`95.62%`**（漂移 **`94.98%`**）；漂移眼部误差 **`-20.0%`**，失效率 **`46.7% → 22.6%`** |
+
+#### 4.1 鸟类 `PCNNP 744`（Stock vs `v2` vs `v3`）+ `BIRDNP 96×64`
+- **常规未见鸟**：原厂将左侧树枝误报为鸟身且漏检鸟头与眼部；`v2`/`v3` 消除树枝误报并完整锁定 `鸟身 + 鸟头 + 左眼`。
+- **远距小鸟 `<64px` + `BIRDNP 96×64`**：原厂完全漏检；`v2`/`v3` 检出后，第 4 列 `BIRDNP 96×64` 特写直观展示粗框眼点（橙圈，偏离 `15.0 px`）被精修拉回真实瞳孔（绿点贴合白 `+`，误差降至 **`2.1 px`**）。
+- **低光高感暗场**：原厂全盲（`0 框`）；`v2`/`v3` + `BIRDNP` 稳锁鸟身、鸟头与左眼。
+- **无鸟硬负样本（手持大鱼）**：原厂将鱼身与鱼眼误报 **5 个假鸟框**；`v2` 降至 2 框，**`PCNNP744_V3` 直接归零（干净帧）**，同时 `BIRDNP 96×64` 对原厂误报鱼眼框给出二次否决。
+
+![PCNNP 744 与 BIRDNP 96x64 同图识别对比](benchmarks/visuals/cmp_01_bird_744_birdnp.png)
+
+#### 4.2 飞机 `PCNNP 754`（Stock vs Opt）
+- **常规清晰飞机**：原厂仅检出 `机身 + 机头`，漏检 `驾驶舱`；优化版补全 `驾驶舱 990`（全集驾驶舱 AP `51.3% → 64.9%`）。
+- **远距小飞机 `<64px` / 极端低光 / 强前景遮挡**：三组高难工况原厂全部 `0 框` 漏检，优化版分别稳锁小机身、极暗场全套（机身+机头+驾驶舱）以及被黑条横穿遮挡的机身与驾驶舱。
+
+![PCNNP 754 飞机检测同图识别对比](benchmarks/visuals/cmp_02_airplane_754.png)
+
+#### 4.3 人物 `PCNNP 700`（Stock vs Opt）
+- **远距小人 / 低光暗场餐厅 / 烟雾遮挡人物**：原厂均 `0 框` 漏检；优化版在远景抓出 `头部 948 + 人脸 907`，在暗场餐厅检出 `8 框`（多张人脸/头部/躯干）。
+- **非人物硬负样本（非洲草原角马与斑马）**：原厂将角马误报为 `FP:躯干 855`，优化版 `0 误报`。
+
+![PCNNP 700 人物检测同图识别对比](benchmarks/visuals/cmp_03_people_700.png)
+
+#### 4.4 动物 `PCNNP 740`（Stock vs Opt）
+- **常规林间目标**：原厂仅检出局部身体，漏检头与眼；优化版精准给出 `猫/鸟 993 + 头 952 + 右眼 994`。
+- **远距小动物 `<64px` & 暗场狗/猫**：原厂全 `0 框`；优化版在雪坡远景锁定小狗，在极暗场同时锁出狗头及**左右眼极性完全正确的双目框（`右眼 956` + `左眼 974`）**。
+- **非动物硬负样本（滑板人物）**：原厂将滑板人误判为 `FP:动物 990 + FP:头 943`，优化版干净 `0 误报`。
+
+![PCNNP 740 动物检测同图识别对比](benchmarks/visuals/cmp_04_animal_740.png)
+
+#### 4.5 交通工具 `PCNNP 750`（Stock vs Opt）
+- **远距小车辆 `<64px` & 暗场货运列车**：原厂全漏检；优化版分别锁定远景车头（`汽车 995`）与暗场黄色火车头驾驶室（`车头 996`）。
+- **运动模糊骑行者**：原厂 `0 框`；优化版锁定 `骑手头盔 998`（模糊/遮挡头盔 AP 由 `0.0%` 提升至 `7.1%`）。
+- **非车辆硬负样本（马术障碍赛）**：原厂把马术骑士头盔误报为 `FP:骑手头盔 999`，优化版准确排除非交通工具场景并输出 `0 误报`。
+
+![PCNNP 750 交通工具检测同图识别对比](benchmarks/visuals/cmp_05_vehicle_750.png)
+
+#### 4.6 人脸 `FACENP_V2`：多人 VIP 定向锁人 + `96×64` 高清眼部精定位
+- **对比 A（多人同框 VIP 定向锁人）**：在 6 人合影、多人侧偏、双人正装同框以及 **`69px` 低清虚焦** 4 组实景中，原厂因缺乏身份识别反复错锁旁人（橙框）；`FACENP_V2` 以 `+0.360 ~ +0.520` 的正负余弦分差 **4/4 稳锁目标 VIP**（绿框）并同步输出精准双目点（青点）。
+- **对比 B（大倾角 / 检测框漂移 5 点精定位）**：在 4 组 `-10° ~ +13°` 大倾角漂移 LFW 人脸上，左侧 `48×48 LAND5MDL`（橙圈）明显漂出眼眶（眼部 NME `22.1% ~ 36.2%`）；右侧同次前向零额外 NPU 开销的 `96×64 FACENP_V2`（绿圈）精准贴合白 `+` 真值瞳孔，眼部 NME 降至 **`1.4% ~ 4.8%`**。
+
+![FACENP_V2 VIP 锁人与 96x64 眼部精定位对比](benchmarks/visuals/cmp_06_facenp_v2_vip_eyes.png)
+
+---
+
+### 五、文件校验
 
 ```bash
 shasum -a 256 -c SHA256SUMS.txt
@@ -283,10 +345,17 @@ expeed7-models/
 │   ├── neupro_s_detector_benchmark.json
 │   ├── wave2_refiners_benchmark.json
 │   ├── face_reid_benchmark.json
-│   └── charts/
-│       ├── ipu_5models_benchmark.png
-│       ├── neupro_s_detectors_and_birdnp.png
-│       └── face_reid_and_eye_benchmark.png
+│   ├── charts/
+│   │   ├── ipu_5models_benchmark.png
+│   │   ├── neupro_s_detectors_and_birdnp.png
+│   │   └── face_reid_and_eye_benchmark.png
+│   └── visuals/                       # 6 side-by-side visual comparisons (Stock vs Opt)
+│       ├── cmp_01_bird_744_birdnp.png
+│       ├── cmp_02_airplane_754.png
+│       ├── cmp_03_people_700.png
+│       ├── cmp_04_animal_740.png
+│       ├── cmp_05_vehicle_750.png
+│       └── cmp_06_facenp_v2_vip_eyes.png
 ├── MANIFEST.json                      # Machine-readable model catalog
 └── SHA256SUMS.txt                     # SHA-256 checksums for all files
 ```
@@ -440,7 +509,62 @@ All models were evaluated on strictly held-out unseen test sets (zero train/test
 
 ---
 
-### 4. Checksum Verification
+### 4. Side-by-Side Visual Comparisons (Stock vs Optimized)
+
+All 6 visual comparison sheets below were rendered directly on strictly held-out unseen test images and real multi-person scenes, illustrating qualitative differences across **standard detection, distant small targets (`<64px`), low-light / high-ISO, blur & occlusion, hard-negative false-positive rejection, VIP multi-face locking, and `96×64` high-resolution eye refinement**.
+
+| # | Model / Suite | Key Comparison Dimensions | Visual Contrast Highlights | Full Unseen Test-Set Gains |
+|---|---|---|---|---|
+| 1 | **Bird `PCNNP 744` (`v2`/`v3`) + `BIRDNP 96×64`** | Standard / `<64px` small bird / low-light / non-bird hard negative | Stock misses body & small bird and fires 5 false boxes on a fish → `v2`/`v3` lock body+head+eye cleanly; `v3`+`BIRDNP` achieves zero FP and refines small-bird eye error from `15.0 → 2.1 px` | Small-bird eye recall **`1.0% → 52.5%`**; negative FP **`0.94 → 0.05` / img (18.8×↓)** |
+| 2 | **Airplane `PCNNP 754`** | Standard / `<64px` small plane / low-light / heavy occlusion | Stock misses cockpit and outputs `0 boxes` on small, dark, and occluded scenes → Opt locks fuselage, nose, and cockpit across all four | Clean mAP **`44.1% → 53.5%`**; `<64px` **27×**; low-light **`+21.8 pp`** |
+| 3 | **People `PCNNP 700`** | `<64px` distant person / dark dining room / clutter / wildlife negative | Stock outputs `0 boxes` on small/dark/cluttered people and falsely labels a wildebeest as a torso → Opt detects all scenes with `0 FP` on negatives | `<64px` **2.6×**; low-light **`+6.0 pp`**; non-people FP **`-17.3%`** |
+| 4 | **Animal `PCNNP 740`** | Standard eye lock / `<64px` small animal / dark dog+cat / skateboarder negative | Stock misses dark pets (`0 boxes`) and fires 2 false boxes on a skateboarder → Opt locks both left/right eyes with exact polarity in darkness and outputs `0 FP` on negatives | Clean mAP **`48.9% → 57.4%`**; `<64px` **9.2×**; low-light eye **`2.0% → 25.5%` (12.7×)**; FP **2.08×↓** |
+| 5 | **Vehicle `PCNNP 750`** | `<64px` distant vehicle / dark freight train / motion-blurred cyclist / equestrian negative | Stock misses small vehicle, dark locomotive, and cyclist helmet while falsely triggering on an equestrian helmet → Opt locks the true cyclist helmet and rejects the equestrian negative | `<64px` **2.9×**; low-light FrontCab **`+12.1 pp`**; blur/occl helmet **`0.0% → 7.1%`** |
+| 6 | **Face `FACENP_V2` (Dual Head)** | Multi-person VIP target lock + `96×64` tilted-face eye refinement | Stock repeatedly locks bystanders in group shots and `48×48` landmarks drift outside eye sockets → `FACENP_V2` locks VIP **`4/4`** and slashes tilted-face eye NME from **`22%–36% → 1.4%–4.8%`** | LFW **`95.62%`** (drift **`94.98%`**); drift eye error **`-20.0%`**, failure rate **`46.7% → 22.6%`** |
+
+#### 4.1 Bird `PCNNP 744` (Stock vs `v2` vs `v3`) + `BIRDNP 96×64`
+- **Standard Unseen Bird**: Stock misclassifies a left-side branch as a bird body and misses head/eye; `v2`/`v3` remove the false branch box and lock `Body + Head + Left Eye`.
+- **Distant Small Bird (`<64px`) + `BIRDNP 96×64`**: Stock misses completely (`0 boxes`); after `v2`/`v3` detect the tiny bird, column 4 shows `BIRDNP 96×64` pulling the coarse eye point (orange circle, `15.0 px` off) onto the true pupil (green dot matching white `+`, error reduced to **`2.1 px`**).
+- **Low-Light High-ISO**: Stock is completely blind (`0 boxes`); `v2`/`v3` + `BIRDNP` cleanly lock body, head, and left eye.
+- **Non-Bird Hard Negative (Held Fish)**: Stock fires **5 false bird boxes** on the fish body and eye; `v2` drops to 2 boxes, **`PCNNP744_V3` eliminates all false positives (`0 FP`)**, and `BIRDNP 96×64` independently vetoes Stock's top-scoring false eye box.
+
+![PCNNP 744 and BIRDNP 96x64 Visual Comparison](benchmarks/visuals/cmp_01_bird_744_birdnp.png)
+
+#### 4.2 Airplane `PCNNP 754` (Stock vs Opt)
+- **Standard Clear Aircraft**: Stock detects only `Fuselage + Nose` and misses `Cockpit`; Opt adds `Cockpit 990` (dataset cockpit AP `51.3% → 64.9%`).
+- **Small `<64px` Aircraft / Extreme Low-Light / Heavy Occlusion**: Stock drops to `0 boxes` across all three hard cases, while Opt consistently locks the distant fuselage, the complete fuselage+nose+cockpit set in extreme darkness, and the heavily occluded fuselage+cockpit.
+
+![PCNNP 754 Airplane Visual Comparison](benchmarks/visuals/cmp_02_airplane_754.png)
+
+#### 4.3 People `PCNNP 700` (Stock vs Opt)
+- **Distant Small Person / Dark Restaurant / Smoke-Occluded Crowd**: Stock outputs `0 boxes` in all three scenes; Opt detects `Head 948 + Face 907` on the distant subject and `8 boxes` (multiple faces, heads, and bodies) in the dimly lit restaurant.
+- **Non-People Hard Negative (Wildebeest & Zebras)**: Stock falsely flags a wildebeest as `FP: Body 855`; Opt outputs a clean `0 FP` frame.
+
+![PCNNP 700 People Visual Comparison](benchmarks/visuals/cmp_03_people_700.png)
+
+#### 4.4 Animal `PCNNP 740` (Stock vs Opt)
+- **Standard Woodland Subject**: Stock only detects a partial body and misses head/eye; Opt cleanly outputs `Body 993 + Head 952 + Right Eye 994`.
+- **Small `<64px` Animal & Dark Dog/Cat**: Stock outputs `0 boxes` in both scenes; Opt detects the distant dog on a snowy slope and locks the dog's head plus **both eyes with exact L/R polarity (`Right Eye 956` + `Left Eye 974`)** in heavy low-light noise.
+- **Non-Animal Hard Negative (Skateboarder)**: Stock misclassifies the skateboarder as `FP: Animal 990 + FP: Head 943`; Opt outputs `0 FP`.
+
+![PCNNP 740 Animal Visual Comparison](benchmarks/visuals/cmp_04_animal_740.png)
+
+#### 4.5 Vehicle `PCNNP 750` (Stock vs Opt)
+- **Small `<64px` Vehicle & Dark Freight Locomotive**: Stock misses both (`0 boxes`); Opt detects the distant vehicle (`Car 995`) and the dark yellow locomotive cab (`FrontCab 996`).
+- **Motion-Blurred Cyclist**: Stock outputs `0 boxes`; Opt locks `RiderHelmet 998` (blur/occl helmet AP `0.0% → 7.1%`).
+- **Non-Vehicle Hard Negative (Equestrian Jumping)**: Stock falsely labels the horse rider's helmet as `FP: RiderHelmet 999`; Opt recognizes the non-vehicle scene and produces `0 FP`.
+
+![PCNNP 750 Vehicle Visual Comparison](benchmarks/visuals/cmp_05_vehicle_750.png)
+
+#### 4.6 Face `FACENP_V2`: Multi-Person VIP Lock + `96×64` High-Res Eye Refinement
+- **Comparison A (Multi-Person VIP Locking)**: Across a 6-person group photo, angled crowd, formal multi-subject portrait, and **`69px` low-res defocus**, Stock lacks identity awareness and repeatedly locks bystanders (orange boxes), whereas `FACENP_V2` locks the enrolled VIP **`4/4`** (green boxes) with decisive `+0.360 ~ +0.520` cosine margins and simultaneous eye localization (cyan dots).
+- **Comparison B (Large Roll / Drifted-Box 5-Point Eye Refinement)**: Across 4 real LFW faces with `-10° ~ +13°` roll and box drift, `48×48 LAND5MDL` (orange circles) drifts outside the eye sockets (`22.1% ~ 36.2%` eye NME), while `96×64 FACENP_V2` (green circles, zero extra NPU ops) snaps accurately onto the white `+` ground-truth pupils (`1.4% ~ 4.8%` eye NME).
+
+![FACENP_V2 VIP Lock and 96x64 Eye Refinement Comparison](benchmarks/visuals/cmp_06_facenp_v2_vip_eyes.png)
+
+---
+
+### 5. Checksum Verification
 
 ```bash
 shasum -a 256 -c SHA256SUMS.txt
