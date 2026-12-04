@@ -1,0 +1,266 @@
+{
+  "name": "expeed7-models",
+  "description": "EXPEED 7 Baseline Subject-Detection Weights, Optimized Drop-In Models, New High-Resolution Refiners & Face Re-ID Models, and Benchmarks",
+  "e7_stock_weights": [
+    {
+      "path": "e7_weights/ipu/pcnnp_700_people.bin",
+      "group": "e7_stock_ipu",
+      "model_id": "PCNNP 700",
+      "task": "People Detection (Body / Head / Face)",
+      "engine": "EXPEED 7 IPU",
+      "input": "384x256 RGB",
+      "precision": "FP16",
+      "bytes": 1301216,
+      "sha256": "88018978d6b5ccaf94ab267e47a863a89193588fd9b7c7116b4f755fa4ea302c"
+    },
+    {
+      "path": "e7_weights/ipu/pcnnp_740_animal.bin",
+      "group": "e7_stock_ipu",
+      "model_id": "PCNNP 740",
+      "task": "Animal Detection (Body / Head / Eye)",
+      "engine": "EXPEED 7 IPU",
+      "input": "384x256 RGB",
+      "precision": "FP16",
+      "bytes": 1165824,
+      "sha256": "4b2952a1904e74e7e503aabeb0738399e47f1a8d253091db5bb6b67c457f14a9"
+    },
+    {
+      "path": "e7_weights/ipu/pcnnp_744_bird.bin",
+      "group": "e7_stock_ipu",
+      "model_id": "PCNNP 744",
+      "task": "Bird Detection (Body / Head / Eye)",
+      "engine": "EXPEED 7 IPU",
+      "input": "384x256 RGB",
+      "precision": "FP16",
+      "bytes": 1543904,
+      "sha256": "c5b564ff0c08f876b717649cacdd22ae5e997e0b1239fd99f9e7300531193f72"
+    },
+    {
+      "path": "e7_weights/ipu/pcnnp_750_vehicle.bin",
+      "group": "e7_stock_ipu",
+      "model_id": "PCNNP 750",
+      "task": "Vehicle Detection (Body / FrontCab / Rider)",
+      "engine": "EXPEED 7 IPU",
+      "input": "384x256 RGB",
+      "precision": "FP16",
+      "bytes": 1130288,
+      "sha256": "a80116d8b84c4a826ac666a62e8c374f1ac1a1d2169a5ad109edc30da42feb48"
+    },
+    {
+      "path": "e7_weights/ipu/pcnnp_754_airplane.bin",
+      "group": "e7_stock_ipu",
+      "model_id": "PCNNP 754",
+      "task": "Airplane Detection (Fuselage / Nose / Cockpit)",
+      "engine": "EXPEED 7 IPU",
+      "input": "384x256 RGB",
+      "precision": "FP16",
+      "bytes": 1540736,
+      "sha256": "3962a9c1c2f2e0fb298cde36fa4254805d7d19495af88e732c33417c83db3c44"
+    },
+    {
+      "path": "e7_weights/neupro_s/qdata_animal.bin",
+      "group": "e7_stock_neupro_s",
+      "model_id": "QData Animal",
+      "task": "Auto-Mode Animal Detection (30ch)",
+      "engine": "EXPEED 7 NeuPro-S",
+      "input": "384x256 YUV",
+      "precision": "INT16",
+      "bytes": 1083248,
+      "sha256": "418f21fae72c525a7d9b598f0375b520464daeabda8018696e1db69405bb2541"
+    },
+    {
+      "path": "e7_weights/neupro_s/qdata_vehicle.bin",
+      "group": "e7_stock_neupro_s",
+      "model_id": "QData Vehicle",
+      "task": "Auto-Mode Vehicle Detection (26ch)",
+      "engine": "EXPEED 7 NeuPro-S",
+      "input": "384x256 YUV",
+      "precision": "INT16",
+      "bytes": 1042864,
+      "sha256": "1a14b38f7905898d4de87f477d7ec945f4cbcbdcd28482640f16cffc3e156a76"
+    }
+  ],
+  "unmodified_auxiliary_models": [
+    {
+      "model_id": "PCNNP 770",
+      "approx_size": "1.84 MB",
+      "engine": "EXPEED 7 IPU",
+      "task": "Auxiliary 8-Anchor Detector",
+      "status": "skipped",
+      "priority": "none",
+      "reason": "Inactive during standard camera operation (zero active inference calls); retraining yields no practical benefit."
+    },
+    {
+      "model_id": "PCNNP 720",
+      "approx_size": "249 KB",
+      "engine": "EXPEED 7 IPU",
+      "task": "32x32 Face 12-Bin Roll Angle Classifier",
+      "status": "skipped",
+      "priority": "very_low",
+      "reason": "Coarse 12-bin (30-degree step) face roll classifier. Stock accuracy is already robust, it is not a portrait AF bottleneck, and fixed 30-degree discrete binning caps retraining gain."
+    },
+    {
+      "model_id": "PCNNP 760",
+      "approx_size": "811 KB",
+      "engine": "EXPEED 7 IPU",
+      "task": "7-Class Global Subject Classifier",
+      "status": "deferred",
+      "priority": "low",
+      "reason": "Performs global 7-class subject voting strictly in Auto mode; unused whenever a dedicated subject mode (People/Bird/Animal/Vehicle/Airplane) is selected. Deferred unless Auto-mode cross-class confusion becomes frequent."
+    },
+    {
+      "model_id": "PCNNP 710",
+      "approx_size": "132 KB",
+      "engine": "EXPEED 7 IPU",
+      "task": "Stage-2 32x32 Human Eye Heatmap",
+      "status": "deferred",
+      "priority": "conditional",
+      "reason": "Fixed 32x32 crop resolution imposes a hard ceiling (2-4 px per eye at medium/long distance). Core pain points are already covered by PCNNP700.BIN (tighter upstream face framing and low-light/small-face recall) plus FACENP_V2.BIN (96x64 high-res 5-pt eye refinement with 6x pixel area, zero extra NPU overhead, -20.0% drift eye error, and >10% failure rate halved from 46.7% to 22.6%). Deferred unless close-up reflections/eyelashes in non-NPU-assisted modes later require dedicated tuning."
+    }
+  ],
+  "optimized_models": [
+    {
+      "path": "optimized_models/ipu/PCNNP700.BIN",
+      "group": "optimized_ipu",
+      "model_id": "PCNNP 700 Opt",
+      "task": "People Detection \u2014 Improved Low-Light, Small Targets & FP Control",
+      "engine": "EXPEED 7 IPU",
+      "input": "384x256 RGB",
+      "precision": "FP16",
+      "bytes": 1301036,
+      "sha256": "f5b0800857bbe9aacd9e4ae0ff8da704c2f79c941d11779a7a06bc94450df556"
+    },
+    {
+      "path": "optimized_models/ipu/PCNNP740.BIN",
+      "group": "optimized_ipu",
+      "model_id": "PCNNP 740 Opt",
+      "task": "Animal Detection \u2014 +8.4 pp Clean mAP, 9.2x Small-Target, 2.1x Lower FP",
+      "engine": "EXPEED 7 IPU",
+      "input": "384x256 RGB",
+      "precision": "FP16",
+      "bytes": 1165700,
+      "sha256": "7601c2aa6877a81c729c79a21ca12973ab5905f1f440818b9fd9cb29e3d15d1b"
+    },
+    {
+      "path": "optimized_models/ipu/PCNNP744_V2.BIN",
+      "group": "optimized_ipu",
+      "model_id": "PCNNP 744 v2 (High Recall)",
+      "task": "Bird Detection v2 \u2014 Max Recall & Small-Bird Eye Detection",
+      "engine": "EXPEED 7 IPU",
+      "input": "384x256 RGB",
+      "precision": "FP16",
+      "bytes": 1543790,
+      "sha256": "608ef3d22fa15d9b7522d21735b3a87d3e41c13ae103de785b6c32a41c6b2196"
+    },
+    {
+      "path": "optimized_models/ipu/PCNNP744_V3.BIN",
+      "group": "optimized_ipu",
+      "model_id": "PCNNP 744 v3 (Ultra-Low FP)",
+      "task": "Bird Detection v3 \u2014 94.5% Zero-FP Clean Frames, 14.5x Lower FP vs Stock",
+      "engine": "EXPEED 7 IPU",
+      "input": "384x256 RGB",
+      "precision": "FP16",
+      "bytes": 1543790,
+      "sha256": "76ac843ec014c259cb7078922aa7890ba89bbc3367da5d83ed853858c3ed2543"
+    },
+    {
+      "path": "optimized_models/ipu/PCNNP750.BIN",
+      "group": "optimized_ipu",
+      "model_id": "PCNNP 750 Opt",
+      "task": "Vehicle Detection \u2014 Improved Low-Light FrontCab, Small Targets & Rider/Helmet",
+      "engine": "EXPEED 7 IPU",
+      "input": "384x256 RGB",
+      "precision": "FP16",
+      "bytes": 1130174,
+      "sha256": "943f6f89c3da241546383c5d0e1eefa3d5a7907597cddf041e5b227d3152992d"
+    },
+    {
+      "path": "optimized_models/ipu/PCNNP754.BIN",
+      "group": "optimized_ipu",
+      "model_id": "PCNNP 754 Opt",
+      "task": "Airplane Detection \u2014 +9.4 pp Clean mAP, +21.8 pp Low-Light, Cockpit 0.513->0.649",
+      "engine": "EXPEED 7 IPU",
+      "input": "384x256 RGB",
+      "precision": "FP16",
+      "bytes": 1540614,
+      "sha256": "ebfdf5c2a568799c7ecc74f3bfd0fadc8c0f325c96d1368c0e90c8034b332682"
+    },
+    {
+      "path": "optimized_models/neupro_s/QDATA_ANI.BIN",
+      "group": "optimized_neupro_s",
+      "model_id": "QData Animal Opt",
+      "task": "Auto-Mode Animal Detection \u2014 3.46x Small-Target F1, 27.9x Low-Light F1, 0 Wraps",
+      "engine": "EXPEED 7 NeuPro-S",
+      "input": "384x256 YUV",
+      "precision": "INT16 QAT",
+      "bytes": 1083248,
+      "sha256": "a897c6798e7d9dbca3f23fb683c7c35a25c324baec45c4b67c53ab25525aade2"
+    },
+    {
+      "path": "optimized_models/neupro_s/QDATA_VEH.BIN",
+      "group": "optimized_neupro_s",
+      "model_id": "QData Vehicle Opt",
+      "task": "Auto-Mode Vehicle Detection \u2014 1.82x Clean F1, 16.1x Small-Target F1, 40.1x Low-Light F1, 0 Wraps",
+      "engine": "EXPEED 7 NeuPro-S",
+      "input": "384x256 YUV",
+      "precision": "INT16 QAT",
+      "bytes": 1042864,
+      "sha256": "b8a6e29584106e06206bd24bda07dc279cb5e8eb9ef9da29965cb10f7119a018"
+    },
+    {
+      "path": "optimized_models/neupro_s/BIRDNP.BIN",
+      "group": "new_neupro_s",
+      "model_id": "BIRDNP (96x64 Refiner)",
+      "task": "High-Res Bird Eye Sub-Pixel Refiner + Twig Hard-Negative Verifier (<1 ms/ROI)",
+      "engine": "EXPEED 7 NeuPro-S",
+      "input": "96x64 Crop",
+      "precision": "INT16 QAT",
+      "bytes": 556032,
+      "sha256": "41731497b0e59ee9df327f962d3c143133a55437c96743f622696e4f9718b341"
+    },
+    {
+      "path": "optimized_models/neupro_s/FACENP.BIN",
+      "group": "new_neupro_s",
+      "model_id": "FACENP v1",
+      "task": "High-Accuracy Face Recognition (VIP Re-ID, 95.52% LFW 10-Fold, ~1 ms)",
+      "engine": "EXPEED 7 NeuPro-S",
+      "input": "96x64 Aligned",
+      "precision": "INT16 QAT",
+      "bytes": 849088,
+      "sha256": "b9e17df44ef70d43e7a1cb2875e54fe4ed861a61adbe3835c30d0671ff0861e4"
+    },
+    {
+      "path": "optimized_models/neupro_s/FACENP_V2.BIN",
+      "group": "new_neupro_s",
+      "model_id": "FACENP v2 (Dual Head)",
+      "task": "Dual Face Recognition (95.62% LFW) + 96x64 5-Pt Eye Refiner (Zero Extra NPU Cost)",
+      "engine": "EXPEED 7 NeuPro-S",
+      "input": "96x64 Crop",
+      "precision": "INT16 QAT",
+      "bytes": 853952,
+      "sha256": "3bf4fd6eddd0ce267895c9e20574adece2cf81cf4d09d0a5f597176166c614ef"
+    },
+    {
+      "path": "optimized_models/arm64/LAND5MDL.BIN",
+      "group": "new_arm64",
+      "model_id": "LAND5MDL",
+      "task": "Lightweight 5-Point Facial Landmark Aligner (0.32 MMACs, <1 ms)",
+      "engine": "ARM64 NEON",
+      "input": "48x48 Crop",
+      "precision": "INT8",
+      "bytes": 29984,
+      "sha256": "5bbd20cecc5209bac6764a22d188fa9f181ab8e6baf78d031897ed8bbbfccd8f"
+    },
+    {
+      "path": "optimized_models/arm64/FACEMDL_A1A.BIN",
+      "group": "new_arm64",
+      "model_id": "FACEMDL A1a",
+      "task": "All-Mode CPU Face Recognition Fallback (92.03% LFW, 2.98 MMACs)",
+      "engine": "ARM64 NEON",
+      "input": "64x64 Aligned",
+      "precision": "INT8",
+      "bytes": 106592,
+      "sha256": "ead5cee07af26dc2fc2b56e88099b49f0a8ce8a8ed709515395b2cf3f42b8d6a"
+    }
+  ]
+}

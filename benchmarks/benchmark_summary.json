@@ -1,0 +1,201 @@
+{
+  "repository": "expeed7-models",
+  "benchmark_files": [
+    "benchmarks/ipu_pcnnp_benchmark.json",
+    "benchmarks/neupro_s_detector_benchmark.json",
+    "benchmarks/wave2_refiners_benchmark.json",
+    "benchmarks/face_reid_benchmark.json"
+  ],
+  "highlights": {
+    "ipu_744_bird": {
+      "cub5_body_ap50": {
+        "stock": 0.0758,
+        "opt_v2": 0.8689,
+        "opt_v3": 0.8237
+      },
+      "cub5_head_ap50": {
+        "stock": 0.4528,
+        "opt_v2": 0.6396,
+        "opt_v3": 0.6097
+      },
+      "cub5_eye_ap30": {
+        "stock": 0.3782,
+        "opt_v2": 0.5926,
+        "opt_v3": 0.5744
+      },
+      "neg_clean_frame_pct": {
+        "stock": 59.0,
+        "opt_v2": 82.0,
+        "opt_v3": 94.5
+      },
+      "neg_fp_per_img": {
+        "stock": 0.94,
+        "opt_v2": 0.22,
+        "opt_v3": 0.065
+      }
+    },
+    "ipu_754_airplane": {
+      "clean_mAP": {
+        "stock": 0.4414,
+        "opt": 0.5349
+      },
+      "hard_mAP": {
+        "stock": 0.1676,
+        "opt": 0.2804
+      },
+      "neg_clean_frame_pct": {
+        "stock": 100.0,
+        "opt": 99.09
+      }
+    },
+    "ipu_700_people": {
+      "clean_mAP": {
+        "stock": 0.2884,
+        "opt": 0.2887
+      },
+      "hard_mAP": {
+        "stock": 0.1278,
+        "opt": 0.154
+      },
+      "neg_clean_frame_pct": {
+        "stock": 92.27,
+        "opt": 93.64
+      }
+    },
+    "ipu_740_animal": {
+      "clean_mAP": {
+        "stock": 0.4894,
+        "opt": 0.5737
+      },
+      "hard_mAP": {
+        "stock": 0.1452,
+        "opt": 0.2565
+      },
+      "neg_clean_frame_pct": {
+        "stock": 90.0,
+        "opt": 95.45
+      }
+    },
+    "ipu_750_vehicle": {
+      "clean_mAP": {
+        "stock": 0.1613,
+        "opt": 0.1733
+      },
+      "hard_mAP": {
+        "stock": 0.0568,
+        "opt": 0.0905
+      },
+      "neg_clean_frame_pct": {
+        "stock": 98.18,
+        "opt": 97.27
+      }
+    },
+    "neupro_s_qdata_animal": {
+      "clean_f1_pct": {
+        "stock": 44.73,
+        "opt": 53.67
+      },
+      "small_f1_pct": {
+        "stock": 12.82,
+        "opt": 44.36
+      },
+      "low_light_f1_pct": {
+        "stock": 0.71,
+        "opt": 19.81
+      },
+      "blur_f1_pct": {
+        "stock": 27.14,
+        "opt": 43.43
+      },
+      "clutter_f1_pct": {
+        "stock": 31.61,
+        "opt": 43.52
+      },
+      "neg_zero_fp_pct": {
+        "stock": 87.33,
+        "opt": 95.0
+      },
+      "cub_bird_eye_recall_pct": {
+        "stock": 54.33,
+        "opt": 81.25
+      },
+      "signed16_wraps": {
+        "stock": 4444,
+        "opt": 0
+      }
+    },
+    "neupro_s_qdata_vehicle": {
+      "clean_f1_pct": {
+        "stock": 18.98,
+        "opt": 34.63
+      },
+      "small_f1_pct": {
+        "stock": 1.72,
+        "opt": 27.74
+      },
+      "low_light_f1_pct": {
+        "stock": 0.48,
+        "opt": 19.25
+      },
+      "blur_f1_pct": {
+        "stock": 7.82,
+        "opt": 24.14
+      },
+      "clutter_f1_pct": {
+        "stock": 12.03,
+        "opt": 26.56
+      },
+      "neg_zero_fp_pct": {
+        "stock": 96.67,
+        "opt": 95.33
+      },
+      "signed16_wraps": {
+        "stock": 2529,
+        "opt": 0
+      }
+    },
+    "birdnp_96x64": {
+      "verifier_roc_auc_cub_vs_hardneg": 0.97488,
+      "eye_pck05_small_bird_pct": {
+        "744_v2_alone": 19.61,
+        "744_v2_plus_birdnp": 43.14
+      },
+      "eye_median_err_lv_px": {
+        "744_v2_alone": 6.5,
+        "744_v2_plus_birdnp": 2.4
+      },
+      "neg_clean_frame_pct": {
+        "stock_744": 59.0,
+        "744_v3_plus_birdnp": 96.0
+      }
+    },
+    "face_reid_and_eye": {
+      "lfw_clean_pct": {
+        "stock": 50.0,
+        "a1a_arm64": 92.03,
+        "facenp_v1": 95.52,
+        "facenp_v2": 95.62
+      },
+      "lfw_drift_pct": {
+        "stock": 50.0,
+        "a1a_arm64": 90.65,
+        "facenp_v1": 94.87,
+        "facenp_v2": 94.98
+      },
+      "lfw_lowres_defocus_pct": {
+        "stock": 50.0,
+        "a1a_arm64": 90.8,
+        "facenp_v1": 94.5,
+        "facenp_v2": 94.8
+      },
+      "drift_eye_nme_pct_iod": {
+        "land5_48x48": 10.324,
+        "facenp_v2_96x64": 8.261
+      },
+      "drift_5pt_fail_gt10_pct": {
+        "land5_48x48": 46.72,
+        "facenp_v2_96x64": 22.61
+      }
+    }
+  }
+}

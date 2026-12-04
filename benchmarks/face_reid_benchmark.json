@@ -1,0 +1,209 @@
+{
+  "benchmark_suite": "Face Recognition & 5-Point Alignment Benchmark (LFW 6,000 Pairs)",
+  "models": {
+    "land5mdl": {
+      "file": "optimized_models/arm64/LAND5MDL.BIN",
+      "bytes": 29984,
+      "mmacs": 0.32,
+      "clean_nme_pct": 9.402,
+      "drift_2stage_nme_pct": 12.125
+    },
+    "facemdl_a1a": {
+      "file": "optimized_models/arm64/FACEMDL_A1A.BIN",
+      "bytes": 106592,
+      "mmacs": 2.979,
+      "fp32_vs_int8_cos_mean": 0.99179
+    },
+    "facenp_v1": {
+      "file": "optimized_models/neupro_s/FACENP.BIN",
+      "bytes": 849088,
+      "precision": "INT16 QAT"
+    },
+    "facenp_v2": {
+      "file": "optimized_models/neupro_s/FACENP_V2.BIN",
+      "bytes": 853952,
+      "precision": "INT16 QAT + 96x64 5-Pt Head"
+    }
+  },
+  "lfw_10fold_cv": {
+    "lfw_clean": {
+      "stock_no_reid": {
+        "num_pairs": 6000,
+        "acc_10fold_pct": 50.0
+      },
+      "facemdl_a1a_arm64": {
+        "num_pairs": 6000,
+        "acc_10fold_pct": 92.03,
+        "acc_std_pct": 0.7,
+        "roc_auc": 0.97211,
+        "margin_gap": 0.4531
+      },
+      "neupro_xl_fp32_ref": {
+        "num_pairs": 6000,
+        "acc_10fold_pct": 95.47,
+        "acc_std_pct": 0.61,
+        "roc_auc": 0.98678,
+        "margin_gap": 0.544
+      },
+      "facenp_v1_int16": {
+        "num_pairs": 6000,
+        "acc_10fold_pct": 95.52,
+        "acc_std_pct": 0.72,
+        "roc_auc": 0.98693,
+        "margin_gap": 0.5461
+      },
+      "facenp_v2_int16": {
+        "num_pairs": 6000,
+        "acc_10fold_pct": 95.62,
+        "acc_std_pct": 0.7,
+        "roc_auc": 0.98698,
+        "margin_gap": 0.546
+      }
+    },
+    "lfw_hard_pose": {
+      "stock_no_reid": {
+        "num_pairs": 1053,
+        "acc_10fold_pct": 50.0
+      },
+      "facemdl_a1a_arm64": {
+        "num_pairs": 1053,
+        "acc_10fold_pct": 91.54,
+        "acc_std_pct": 1.89,
+        "roc_auc": 0.96181,
+        "margin_gap": 0.4165
+      },
+      "neupro_xl_fp32_ref": {
+        "num_pairs": 1053,
+        "acc_10fold_pct": 94.39,
+        "acc_std_pct": 2.14,
+        "roc_auc": 0.97611,
+        "margin_gap": 0.5015
+      },
+      "facenp_v1_int16": {
+        "num_pairs": 1053,
+        "acc_10fold_pct": 94.77,
+        "acc_std_pct": 1.91,
+        "roc_auc": 0.97591,
+        "margin_gap": 0.5029
+      },
+      "facenp_v2_int16": {
+        "num_pairs": 1053,
+        "acc_10fold_pct": 94.39,
+        "acc_std_pct": 2.1,
+        "roc_auc": 0.97557,
+        "margin_gap": 0.5027
+      }
+    },
+    "lfw_bbox_drift_2stage": {
+      "stock_no_reid": {
+        "num_pairs": 6000,
+        "acc_10fold_pct": 50.0
+      },
+      "facemdl_a1a_arm64": {
+        "num_pairs": 6000,
+        "acc_10fold_pct": 90.65,
+        "acc_std_pct": 0.65,
+        "roc_auc": 0.9629,
+        "margin_gap": 0.4286
+      },
+      "neupro_xl_fp32_ref": {
+        "num_pairs": 6000,
+        "acc_10fold_pct": 94.73,
+        "acc_std_pct": 0.82,
+        "roc_auc": 0.98494,
+        "margin_gap": 0.5348
+      },
+      "facenp_v1_int16": {
+        "num_pairs": 6000,
+        "acc_10fold_pct": 94.87,
+        "acc_std_pct": 0.82,
+        "roc_auc": 0.9849,
+        "margin_gap": 0.537
+      },
+      "facenp_v2_int16": {
+        "num_pairs": 6000,
+        "acc_10fold_pct": 94.98,
+        "acc_std_pct": 0.67,
+        "roc_auc": 0.98499,
+        "margin_gap": 0.5368
+      }
+    },
+    "lfw_hard_pose_plus_drift": {
+      "stock_no_reid": {
+        "num_pairs": 1053,
+        "acc_10fold_pct": 50.0
+      },
+      "facemdl_a1a_arm64": {
+        "num_pairs": 1053,
+        "acc_10fold_pct": 89.08,
+        "acc_std_pct": 2.46,
+        "roc_auc": 0.94568,
+        "margin_gap": 0.3817
+      },
+      "neupro_xl_fp32_ref": {
+        "num_pairs": 1053,
+        "acc_10fold_pct": 93.16,
+        "acc_std_pct": 2.71,
+        "roc_auc": 0.97622,
+        "margin_gap": 0.4945
+      },
+      "facenp_v1_int16": {
+        "num_pairs": 1053,
+        "acc_10fold_pct": 93.45,
+        "acc_std_pct": 2.38,
+        "roc_auc": 0.9755,
+        "margin_gap": 0.4964
+      },
+      "facenp_v2_int16": {
+        "num_pairs": 1053,
+        "acc_10fold_pct": 93.25,
+        "acc_std_pct": 2.63,
+        "roc_auc": 0.97553,
+        "margin_gap": 0.497
+      }
+    },
+    "lfw_lowres_defocus": {
+      "stock_no_reid": {
+        "num_pairs": 6000,
+        "acc_10fold_pct": 50.0
+      },
+      "facemdl_a1a_arm64": {
+        "num_pairs": 6000,
+        "acc_10fold_pct": 90.8,
+        "acc_std_pct": 1.12,
+        "roc_auc": 0.96503,
+        "margin_gap": 0.4333
+      },
+      "neupro_xl_fp32_ref": {
+        "num_pairs": 6000,
+        "acc_10fold_pct": 94.4,
+        "acc_std_pct": 0.63,
+        "roc_auc": 0.98353,
+        "margin_gap": 0.5198
+      },
+      "facenp_v1_int16": {
+        "num_pairs": 6000,
+        "acc_10fold_pct": 94.5,
+        "acc_std_pct": 0.69,
+        "roc_auc": 0.98378,
+        "margin_gap": 0.5223
+      },
+      "facenp_v2_int16": {
+        "num_pairs": 6000,
+        "acc_10fold_pct": 94.8,
+        "acc_std_pct": 0.84,
+        "roc_auc": 0.98391,
+        "margin_gap": 0.5224
+      }
+    }
+  },
+  "quantization_metrics": {
+    "facenp_v1_fp32_vs_int16_cos_mean": 0.99628,
+    "facenp_v1_overflows": 0,
+    "facenp_v1_wraps": 0,
+    "facenp_v1_images_evaluated": 30838,
+    "facenp_v2_overflows": 0,
+    "facenp_v2_wraps": 0,
+    "facenp_v2_images_evaluated": 23103
+  }
+}

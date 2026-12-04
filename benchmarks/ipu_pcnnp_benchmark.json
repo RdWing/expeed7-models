@@ -1,0 +1,1378 @@
+{
+  "benchmark_suite": "EXPEED 7 IPU Subject Detection (Stock vs Optimized)",
+  "models": {
+    "744_bird": {
+      "name": "Bird (PCNNP 744)",
+      "eval_images": 1315,
+      "stock": {
+        "model_file": "e7_weights/ipu/pcnnp_744_bird.bin",
+        "overall": {
+          "global_max_abs_logit": 44.594,
+          "mean_CUB5_Body_AP50": 0.0758,
+          "mean_CUB5_Body_Recall50": 0.261,
+          "mean_CUB5_Head_AP50": 0.4528,
+          "mean_CUB5_Head_Recall50": 0.536,
+          "mean_CUB5_Eye_AP30": 0.3782,
+          "mean_CUB5_Eye_Recall30": 0.3923,
+          "mean_CUB5_Eye_AP50": 0.2524,
+          "COCO_Wild_Body_AP50": 0.0744,
+          "COCO_Wild_Body_Recall50": 0.1712,
+          "COCO_Wild_Body_Precision50": 0.2767,
+          "Negative_Total_FP_per_img": 0.94,
+          "Negative_Clean_Frame_Pct": 59.0
+        },
+        "subsets": {
+          "Standard_CUB_Test": {
+            "num_images": 200,
+            "Body_IoU50": {
+              "AP": 0.0605,
+              "Recall": 0.265,
+              "Precision": 0.2103
+            },
+            "Head_IoU50": {
+              "AP": 0.6882,
+              "Recall": 0.8,
+              "Precision": 0.8205
+            },
+            "Eye_IoU30": {
+              "AP": 0.7211,
+              "Recall": 0.7551,
+              "Precision": 0.9193
+            },
+            "Eye_IoU50": {
+              "AP": 0.5024,
+              "Recall": 0.5918,
+              "Precision": 0.7205
+            }
+          },
+          "Small_Bird_<64px": {
+            "num_images": 200,
+            "Body_IoU50": {
+              "AP": 0.0533,
+              "Recall": 0.15,
+              "Precision": 0.1796
+            },
+            "Head_IoU50": {
+              "AP": 0.0114,
+              "Recall": 0.03,
+              "Precision": 0.1224
+            },
+            "Eye_IoU30": {
+              "AP": 0.0064,
+              "Recall": 0.0064,
+              "Precision": 0.5
+            },
+            "Eye_IoU50": {
+              "AP": 0.0,
+              "Recall": 0.0,
+              "Precision": 0.0
+            }
+          },
+          "LowLight_HighISO": {
+            "num_images": 200,
+            "Body_IoU50": {
+              "AP": 0.0934,
+              "Recall": 0.275,
+              "Precision": 0.3216
+            },
+            "Head_IoU50": {
+              "AP": 0.4495,
+              "Recall": 0.505,
+              "Precision": 0.7594
+            },
+            "Eye_IoU30": {
+              "AP": 0.2532,
+              "Recall": 0.256,
+              "Precision": 0.9298
+            },
+            "Eye_IoU50": {
+              "AP": 0.1138,
+              "Recall": 0.1498,
+              "Precision": 0.5439
+            }
+          },
+          "Defocus_Motion_Blur": {
+            "num_images": 200,
+            "Body_IoU50": {
+              "AP": 0.089,
+              "Recall": 0.325,
+              "Precision": 0.2444
+            },
+            "Head_IoU50": {
+              "AP": 0.569,
+              "Recall": 0.665,
+              "Precision": 0.7112
+            },
+            "Eye_IoU30": {
+              "AP": 0.3239,
+              "Recall": 0.348,
+              "Precision": 0.7889
+            },
+            "Eye_IoU50": {
+              "AP": 0.231,
+              "Recall": 0.2745,
+              "Precision": 0.6222
+            }
+          },
+          "Cluttered_Occluded": {
+            "num_images": 200,
+            "Body_IoU50": {
+              "AP": 0.0828,
+              "Recall": 0.29,
+              "Precision": 0.2231
+            },
+            "Head_IoU50": {
+              "AP": 0.5461,
+              "Recall": 0.68,
+              "Precision": 0.7473
+            },
+            "Eye_IoU30": {
+              "AP": 0.5865,
+              "Recall": 0.596,
+              "Precision": 0.9219
+            },
+            "Eye_IoU50": {
+              "AP": 0.4146,
+              "Recall": 0.4899,
+              "Precision": 0.7578
+            }
+          },
+          "COCO_Wild_Birds": {
+            "num_images": 114,
+            "Body_IoU50": {
+              "AP": 0.0744,
+              "Recall": 0.1712,
+              "Precision": 0.2767
+            }
+          },
+          "Negative_NonBird": {
+            "num_images": 200
+          }
+        }
+      },
+      "opt_v2": {
+        "model_file": "optimized_models/ipu/PCNNP744_V2.BIN",
+        "profile": "High Recall",
+        "overall": {
+          "global_max_abs_logit": 25.438,
+          "mean_CUB5_Body_AP50": 0.8689,
+          "mean_CUB5_Body_Recall50": 0.881,
+          "mean_CUB5_Head_AP50": 0.6396,
+          "mean_CUB5_Head_Recall50": 0.666,
+          "mean_CUB5_Eye_AP30": 0.5926,
+          "mean_CUB5_Eye_Recall30": 0.6315,
+          "mean_CUB5_Eye_AP50": 0.4204,
+          "COCO_Wild_Body_AP50": 0.1704,
+          "COCO_Wild_Body_Recall50": 0.1907,
+          "COCO_Wild_Body_Precision50": 0.6806,
+          "Negative_Total_FP_per_img": 0.22,
+          "Negative_Clean_Frame_Pct": 82.0
+        },
+        "subsets": {
+          "Standard_CUB_Test": {
+            "num_images": 200,
+            "Body_IoU50": {
+              "AP": 0.9591,
+              "Recall": 0.96,
+              "Precision": 0.96
+            },
+            "Head_IoU50": {
+              "AP": 0.8393,
+              "Recall": 0.85,
+              "Precision": 0.9659
+            },
+            "Eye_IoU30": {
+              "AP": 0.8188,
+              "Recall": 0.852,
+              "Precision": 0.8978
+            },
+            "Eye_IoU50": {
+              "AP": 0.6598,
+              "Recall": 0.7296,
+              "Precision": 0.7688
+            }
+          },
+          "Small_Bird_<64px": {
+            "num_images": 200,
+            "Body_IoU50": {
+              "AP": 0.6198,
+              "Recall": 0.665,
+              "Precision": 0.7389
+            },
+            "Head_IoU50": {
+              "AP": 0.1768,
+              "Recall": 0.25,
+              "Precision": 0.4854
+            },
+            "Eye_IoU30": {
+              "AP": 0.2693,
+              "Recall": 0.3269,
+              "Precision": 0.6
+            },
+            "Eye_IoU50": {
+              "AP": 0.085,
+              "Recall": 0.1603,
+              "Precision": 0.2941
+            }
+          },
+          "LowLight_HighISO": {
+            "num_images": 200,
+            "Body_IoU50": {
+              "AP": 0.9508,
+              "Recall": 0.955,
+              "Precision": 0.9745
+            },
+            "Head_IoU50": {
+              "AP": 0.7084,
+              "Recall": 0.725,
+              "Precision": 0.9416
+            },
+            "Eye_IoU30": {
+              "AP": 0.587,
+              "Recall": 0.6135,
+              "Precision": 0.8523
+            },
+            "Eye_IoU50": {
+              "AP": 0.3784,
+              "Recall": 0.4444,
+              "Precision": 0.6174
+            }
+          },
+          "Defocus_Motion_Blur": {
+            "num_images": 200,
+            "Body_IoU50": {
+              "AP": 0.8969,
+              "Recall": 0.905,
+              "Precision": 0.9628
+            },
+            "Head_IoU50": {
+              "AP": 0.72,
+              "Recall": 0.735,
+              "Precision": 0.9608
+            },
+            "Eye_IoU30": {
+              "AP": 0.5575,
+              "Recall": 0.6127,
+              "Precision": 0.8065
+            },
+            "Eye_IoU50": {
+              "AP": 0.3511,
+              "Recall": 0.4363,
+              "Precision": 0.5742
+            }
+          },
+          "Cluttered_Occluded": {
+            "num_images": 200,
+            "Body_IoU50": {
+              "AP": 0.9179,
+              "Recall": 0.92,
+              "Precision": 0.9388
+            },
+            "Head_IoU50": {
+              "AP": 0.7533,
+              "Recall": 0.77,
+              "Precision": 0.939
+            },
+            "Eye_IoU30": {
+              "AP": 0.7304,
+              "Recall": 0.7525,
+              "Precision": 0.8922
+            },
+            "Eye_IoU50": {
+              "AP": 0.6277,
+              "Recall": 0.6768,
+              "Precision": 0.8024
+            }
+          },
+          "COCO_Wild_Birds": {
+            "num_images": 114,
+            "Body_IoU50": {
+              "AP": 0.1704,
+              "Recall": 0.1907,
+              "Precision": 0.6806
+            }
+          },
+          "Negative_NonBird": {
+            "num_images": 200
+          }
+        }
+      },
+      "opt_v3": {
+        "model_file": "optimized_models/ipu/PCNNP744_V3.BIN",
+        "profile": "Ultra-Low False Positive",
+        "overall": {
+          "global_max_abs_logit": 25.531,
+          "mean_CUB5_Body_AP50": 0.8237,
+          "mean_CUB5_Body_Recall50": 0.831,
+          "mean_CUB5_Head_AP50": 0.6097,
+          "mean_CUB5_Head_Recall50": 0.635,
+          "mean_CUB5_Eye_AP30": 0.5744,
+          "mean_CUB5_Eye_Recall30": 0.6109,
+          "mean_CUB5_Eye_AP50": 0.4139,
+          "COCO_Wild_Body_AP50": 0.1633,
+          "COCO_Wild_Body_Recall50": 0.1712,
+          "COCO_Wild_Body_Precision50": 0.8302,
+          "Negative_Total_FP_per_img": 0.065,
+          "Negative_Clean_Frame_Pct": 94.5
+        },
+        "subsets": {
+          "Standard_CUB_Test": {
+            "num_images": 200,
+            "Body_IoU50": {
+              "AP": 0.9543,
+              "Recall": 0.955,
+              "Precision": 0.9845
+            },
+            "Head_IoU50": {
+              "AP": 0.8128,
+              "Recall": 0.83,
+              "Precision": 0.9651
+            },
+            "Eye_IoU30": {
+              "AP": 0.7884,
+              "Recall": 0.8214,
+              "Precision": 0.8846
+            },
+            "Eye_IoU50": {
+              "AP": 0.6615,
+              "Recall": 0.7296,
+              "Precision": 0.7857
+            }
+          },
+          "Small_Bird_<64px": {
+            "num_images": 200,
+            "Body_IoU50": {
+              "AP": 0.5094,
+              "Recall": 0.53,
+              "Precision": 0.8618
+            },
+            "Head_IoU50": {
+              "AP": 0.152,
+              "Recall": 0.225,
+              "Precision": 0.5625
+            },
+            "Eye_IoU30": {
+              "AP": 0.2779,
+              "Recall": 0.3333,
+              "Precision": 0.642
+            },
+            "Eye_IoU50": {
+              "AP": 0.0757,
+              "Recall": 0.1603,
+              "Precision": 0.3086
+            }
+          },
+          "LowLight_HighISO": {
+            "num_images": 200,
+            "Body_IoU50": {
+              "AP": 0.9063,
+              "Recall": 0.91,
+              "Precision": 0.9838
+            },
+            "Head_IoU50": {
+              "AP": 0.6695,
+              "Recall": 0.685,
+              "Precision": 0.9648
+            },
+            "Eye_IoU30": {
+              "AP": 0.5684,
+              "Recall": 0.5942,
+              "Precision": 0.8913
+            },
+            "Eye_IoU50": {
+              "AP": 0.359,
+              "Recall": 0.4348,
+              "Precision": 0.6522
+            }
+          },
+          "Defocus_Motion_Blur": {
+            "num_images": 200,
+            "Body_IoU50": {
+              "AP": 0.857,
+              "Recall": 0.865,
+              "Precision": 0.9611
+            },
+            "Head_IoU50": {
+              "AP": 0.7001,
+              "Recall": 0.71,
+              "Precision": 0.9467
+            },
+            "Eye_IoU30": {
+              "AP": 0.5238,
+              "Recall": 0.5735,
+              "Precision": 0.7959
+            },
+            "Eye_IoU50": {
+              "AP": 0.3613,
+              "Recall": 0.4363,
+              "Precision": 0.6054
+            }
+          },
+          "Cluttered_Occluded": {
+            "num_images": 200,
+            "Body_IoU50": {
+              "AP": 0.8916,
+              "Recall": 0.895,
+              "Precision": 0.9835
+            },
+            "Head_IoU50": {
+              "AP": 0.7143,
+              "Recall": 0.725,
+              "Precision": 0.9539
+            },
+            "Eye_IoU30": {
+              "AP": 0.7135,
+              "Recall": 0.7323,
+              "Precision": 0.9177
+            },
+            "Eye_IoU50": {
+              "AP": 0.6121,
+              "Recall": 0.6515,
+              "Precision": 0.8165
+            }
+          },
+          "COCO_Wild_Birds": {
+            "num_images": 114,
+            "Body_IoU50": {
+              "AP": 0.1633,
+              "Recall": 0.1712,
+              "Precision": 0.8302
+            }
+          },
+          "Negative_NonBird": {
+            "num_images": 200
+          }
+        }
+      }
+    },
+    "754_airplane": {
+      "name": "Airplane (PCNNP 754)",
+      "stock_file": "e7_weights/ipu/pcnnp_754_airplane.bin",
+      "opt_file": "optimized_models/ipu/PCNNP754.BIN",
+      "stock": {
+        "summary": {
+          "total_eval_frames": 928,
+          "nan_inf_count": 0,
+          "max_abs_logit": 30.391,
+          "clean_mAP": 0.4414,
+          "hard_mAP": 0.1676,
+          "overall_mAP": 0.2223,
+          "neg_FP_per_img": 0.0,
+          "neg_clean_frame_pct": 100.0
+        },
+        "subsets": {
+          "Standard_Clean": {
+            "num_images": 179,
+            "mAP": 0.4414,
+            "Fuselage": {
+              "AP": 0.3292,
+              "Recall": 0.35,
+              "Precision": 0.9292
+            },
+            "Nose": {
+              "AP": 0.4819,
+              "Recall": 0.4828,
+              "Precision": 0.9825
+            },
+            "Cockpit": {
+              "AP": 0.513,
+              "Recall": 0.5273,
+              "Precision": 0.9062
+            }
+          },
+          "Small_Target_<64px": {
+            "num_images": 140,
+            "mAP": 0.0018,
+            "Fuselage": {
+              "AP": 0.0054,
+              "Recall": 0.0054,
+              "Precision": 1.0
+            },
+            "Nose": {
+              "AP": 0.0,
+              "Recall": 0.0,
+              "Precision": 0.0
+            },
+            "Cockpit": {
+              "AP": 0.0,
+              "Recall": 0.0,
+              "Precision": 0.0
+            }
+          },
+          "LowLight_HighISO": {
+            "num_images": 130,
+            "mAP": 0.1158,
+            "Fuselage": {
+              "AP": 0.1821,
+              "Recall": 0.19,
+              "Precision": 0.9268
+            },
+            "Nose": {
+              "AP": 0.1651,
+              "Recall": 0.1688,
+              "Precision": 0.9286
+            },
+            "Cockpit": {
+              "AP": 0.0,
+              "Recall": 0.0,
+              "Precision": 0.0
+            }
+          },
+          "Defocus_Motion_Blur": {
+            "num_images": 129,
+            "mAP": 0.2743,
+            "Fuselage": {
+              "AP": 0.3173,
+              "Recall": 0.3363,
+              "Precision": 0.9036
+            },
+            "Nose": {
+              "AP": 0.3255,
+              "Recall": 0.3412,
+              "Precision": 0.8286
+            },
+            "Cockpit": {
+              "AP": 0.18,
+              "Recall": 0.2,
+              "Precision": 0.6667
+            }
+          },
+          "Cluttered_Occluded": {
+            "num_images": 130,
+            "mAP": 0.2784,
+            "Fuselage": {
+              "AP": 0.2556,
+              "Recall": 0.2674,
+              "Precision": 0.9125
+            },
+            "Nose": {
+              "AP": 0.3297,
+              "Recall": 0.3297,
+              "Precision": 0.9375
+            },
+            "Cockpit": {
+              "AP": 0.25,
+              "Recall": 0.25,
+              "Precision": 1.0
+            }
+          },
+          "NonTarget_Negatives": {
+            "num_images": 220
+          }
+        }
+      },
+      "opt": {
+        "summary": {
+          "total_eval_frames": 928,
+          "nan_inf_count": 0,
+          "max_abs_logit": 27.844,
+          "clean_mAP": 0.5349,
+          "hard_mAP": 0.2804,
+          "overall_mAP": 0.3313,
+          "neg_FP_per_img": 0.0091,
+          "neg_clean_frame_pct": 99.09
+        },
+        "subsets": {
+          "Standard_Clean": {
+            "num_images": 179,
+            "mAP": 0.5349,
+            "Fuselage": {
+              "AP": 0.4134,
+              "Recall": 0.45,
+              "Precision": 0.8882
+            },
+            "Nose": {
+              "AP": 0.5421,
+              "Recall": 0.5603,
+              "Precision": 0.8784
+            },
+            "Cockpit": {
+              "AP": 0.649,
+              "Recall": 0.6727,
+              "Precision": 0.881
+            }
+          },
+          "Small_Target_<64px": {
+            "num_images": 140,
+            "mAP": 0.0492,
+            "Fuselage": {
+              "AP": 0.1448,
+              "Recall": 0.1514,
+              "Precision": 0.8485
+            },
+            "Nose": {
+              "AP": 0.0027,
+              "Recall": 0.0137,
+              "Precision": 0.0714
+            },
+            "Cockpit": {
+              "AP": 0.0,
+              "Recall": 0.0,
+              "Precision": 0.0
+            }
+          },
+          "LowLight_HighISO": {
+            "num_images": 130,
+            "mAP": 0.3342,
+            "Fuselage": {
+              "AP": 0.3733,
+              "Recall": 0.385,
+              "Precision": 0.939
+            },
+            "Nose": {
+              "AP": 0.3942,
+              "Recall": 0.4156,
+              "Precision": 0.7805
+            },
+            "Cockpit": {
+              "AP": 0.2351,
+              "Recall": 0.2432,
+              "Precision": 0.9
+            }
+          },
+          "Defocus_Motion_Blur": {
+            "num_images": 129,
+            "mAP": 0.3405,
+            "Fuselage": {
+              "AP": 0.3454,
+              "Recall": 0.3632,
+              "Precision": 0.9
+            },
+            "Nose": {
+              "AP": 0.3573,
+              "Recall": 0.3882,
+              "Precision": 0.825
+            },
+            "Cockpit": {
+              "AP": 0.3187,
+              "Recall": 0.35,
+              "Precision": 0.875
+            }
+          },
+          "Cluttered_Occluded": {
+            "num_images": 130,
+            "mAP": 0.3977,
+            "Fuselage": {
+              "AP": 0.3321,
+              "Recall": 0.348,
+              "Precision": 0.9135
+            },
+            "Nose": {
+              "AP": 0.4064,
+              "Recall": 0.4396,
+              "Precision": 0.8511
+            },
+            "Cockpit": {
+              "AP": 0.4545,
+              "Recall": 0.4545,
+              "Precision": 1.0
+            }
+          },
+          "NonTarget_Negatives": {
+            "num_images": 220
+          }
+        }
+      }
+    },
+    "700_people": {
+      "name": "People (PCNNP 700)",
+      "stock_file": "e7_weights/ipu/pcnnp_700_people.bin",
+      "opt_file": "optimized_models/ipu/PCNNP700.BIN",
+      "stock": {
+        "summary": {
+          "total_eval_frames": 930,
+          "nan_inf_count": 0,
+          "max_abs_logit": 23.656,
+          "clean_mAP": 0.2884,
+          "hard_mAP": 0.1278,
+          "overall_mAP": 0.1599,
+          "neg_FP_per_img": 0.1045,
+          "neg_clean_frame_pct": 92.27
+        },
+        "subsets": {
+          "Standard_Clean": {
+            "num_images": 180,
+            "mAP": 0.2884,
+            "Body": {
+              "AP": 0.3062,
+              "Recall": 0.3063,
+              "Precision": 0.9881
+            },
+            "Face": {
+              "AP": 0.2343,
+              "Recall": 0.2348,
+              "Precision": 0.928
+            },
+            "Head": {
+              "AP": 0.3246,
+              "Recall": 0.325,
+              "Precision": 0.9427
+            }
+          },
+          "Small_Target_<64px": {
+            "num_images": 140,
+            "mAP": 0.0071,
+            "Body": {
+              "AP": 0.0042,
+              "Recall": 0.0106,
+              "Precision": 0.2857
+            },
+            "Face": {
+              "AP": 0.0101,
+              "Recall": 0.0121,
+              "Precision": 0.5
+            },
+            "Head": {
+              "AP": 0.0071,
+              "Recall": 0.016,
+              "Precision": 0.3
+            }
+          },
+          "LowLight_HighISO": {
+            "num_images": 130,
+            "mAP": 0.0797,
+            "Body": {
+              "AP": 0.0767,
+              "Recall": 0.0767,
+              "Precision": 1.0
+            },
+            "Face": {
+              "AP": 0.0526,
+              "Recall": 0.0526,
+              "Precision": 0.9524
+            },
+            "Head": {
+              "AP": 0.1098,
+              "Recall": 0.1106,
+              "Precision": 0.9792
+            }
+          },
+          "Defocus_Motion_Blur": {
+            "num_images": 130,
+            "mAP": 0.1849,
+            "Body": {
+              "AP": 0.1883,
+              "Recall": 0.1911,
+              "Precision": 0.9359
+            },
+            "Face": {
+              "AP": 0.1338,
+              "Recall": 0.1378,
+              "Precision": 0.8868
+            },
+            "Head": {
+              "AP": 0.2327,
+              "Recall": 0.2383,
+              "Precision": 0.9109
+            }
+          },
+          "Cluttered_Occluded": {
+            "num_images": 130,
+            "mAP": 0.2393,
+            "Body": {
+              "AP": 0.2252,
+              "Recall": 0.226,
+              "Precision": 0.9712
+            },
+            "Face": {
+              "AP": 0.2125,
+              "Recall": 0.2135,
+              "Precision": 0.9744
+            },
+            "Head": {
+              "AP": 0.2801,
+              "Recall": 0.2815,
+              "Precision": 0.9111
+            }
+          },
+          "NonTarget_Negatives": {
+            "num_images": 220
+          }
+        }
+      },
+      "opt": {
+        "summary": {
+          "total_eval_frames": 930,
+          "nan_inf_count": 0,
+          "max_abs_logit": 18.703,
+          "clean_mAP": 0.2887,
+          "hard_mAP": 0.154,
+          "overall_mAP": 0.181,
+          "neg_FP_per_img": 0.0864,
+          "neg_clean_frame_pct": 93.64
+        },
+        "subsets": {
+          "Standard_Clean": {
+            "num_images": 180,
+            "mAP": 0.2887,
+            "Body": {
+              "AP": 0.2843,
+              "Recall": 0.286,
+              "Precision": 0.9688
+            },
+            "Face": {
+              "AP": 0.2409,
+              "Recall": 0.2449,
+              "Precision": 0.8121
+            },
+            "Head": {
+              "AP": 0.341,
+              "Recall": 0.3447,
+              "Precision": 0.8848
+            }
+          },
+          "Small_Target_<64px": {
+            "num_images": 140,
+            "mAP": 0.0186,
+            "Body": {
+              "AP": 0.0156,
+              "Recall": 0.0266,
+              "Precision": 0.4167
+            },
+            "Face": {
+              "AP": 0.0218,
+              "Recall": 0.0242,
+              "Precision": 0.5714
+            },
+            "Head": {
+              "AP": 0.0183,
+              "Recall": 0.0267,
+              "Precision": 0.3125
+            }
+          },
+          "LowLight_HighISO": {
+            "num_images": 130,
+            "mAP": 0.1395,
+            "Body": {
+              "AP": 0.1292,
+              "Recall": 0.1295,
+              "Precision": 0.9643
+            },
+            "Face": {
+              "AP": 0.1106,
+              "Recall": 0.1158,
+              "Precision": 0.88
+            },
+            "Head": {
+              "AP": 0.1787,
+              "Recall": 0.1812,
+              "Precision": 0.9277
+            }
+          },
+          "Defocus_Motion_Blur": {
+            "num_images": 130,
+            "mAP": 0.2054,
+            "Body": {
+              "AP": 0.1939,
+              "Recall": 0.1963,
+              "Precision": 0.9259
+            },
+            "Face": {
+              "AP": 0.1578,
+              "Recall": 0.1672,
+              "Precision": 0.8143
+            },
+            "Head": {
+              "AP": 0.2646,
+              "Recall": 0.272,
+              "Precision": 0.8974
+            }
+          },
+          "Cluttered_Occluded": {
+            "num_images": 130,
+            "mAP": 0.2526,
+            "Body": {
+              "AP": 0.1982,
+              "Recall": 0.1991,
+              "Precision": 0.957
+            },
+            "Face": {
+              "AP": 0.2476,
+              "Recall": 0.25,
+              "Precision": 0.9674
+            },
+            "Head": {
+              "AP": 0.3122,
+              "Recall": 0.3135,
+              "Precision": 0.9448
+            }
+          },
+          "NonTarget_Negatives": {
+            "num_images": 220
+          }
+        }
+      }
+    },
+    "740_animal": {
+      "name": "Animal (PCNNP 740)",
+      "stock_file": "e7_weights/ipu/pcnnp_740_animal.bin",
+      "opt_file": "optimized_models/ipu/PCNNP740.BIN",
+      "stock": {
+        "summary": {
+          "total_eval_frames": 930,
+          "nan_inf_count": 0,
+          "max_abs_logit": 44.469,
+          "clean_mAP": 0.4894,
+          "hard_mAP": 0.1452,
+          "overall_mAP": 0.214,
+          "neg_FP_per_img": 0.1136,
+          "neg_clean_frame_pct": 90.0
+        },
+        "subsets": {
+          "Standard_Clean": {
+            "num_images": 180,
+            "mAP": 0.4894,
+            "Body": {
+              "AP": 0.1752,
+              "Recall": 0.3102,
+              "Precision": 0.5492
+            },
+            "Head": {
+              "AP": 0.6225,
+              "Recall": 0.6338,
+              "Precision": 0.9091
+            },
+            "Eye": {
+              "AP": 0.6704,
+              "Recall": 0.6741,
+              "Precision": 0.9785,
+              "LR_Polarity_Acc": 1.0
+            }
+          },
+          "Small_Target_<64px": {
+            "num_images": 140,
+            "mAP": 0.0102,
+            "Body": {
+              "AP": 0.0106,
+              "Recall": 0.0331,
+              "Precision": 0.3125
+            },
+            "Head": {
+              "AP": 0.02,
+              "Recall": 0.02,
+              "Precision": 0.4
+            },
+            "Eye": {
+              "AP": 0.0,
+              "Recall": 0.0,
+              "Precision": 0.0
+            }
+          },
+          "LowLight_HighISO": {
+            "num_images": 130,
+            "mAP": 0.0227,
+            "Body": {
+              "AP": 0.0068,
+              "Recall": 0.0068,
+              "Precision": 1.0
+            },
+            "Head": {
+              "AP": 0.0408,
+              "Recall": 0.0408,
+              "Precision": 1.0
+            },
+            "Eye": {
+              "AP": 0.0204,
+              "Recall": 0.0204,
+              "Precision": 1.0,
+              "LR_Polarity_Acc": 1.0
+            }
+          },
+          "Defocus_Motion_Blur": {
+            "num_images": 130,
+            "mAP": 0.1982,
+            "Body": {
+              "AP": 0.1143,
+              "Recall": 0.1558,
+              "Precision": 0.5455
+            },
+            "Head": {
+              "AP": 0.2662,
+              "Recall": 0.2843,
+              "Precision": 0.8056
+            },
+            "Eye": {
+              "AP": 0.2143,
+              "Recall": 0.2143,
+              "Precision": 1.0,
+              "LR_Polarity_Acc": 1.0
+            }
+          },
+          "Cluttered_Occluded": {
+            "num_images": 130,
+            "mAP": 0.3495,
+            "Body": {
+              "AP": 0.097,
+              "Recall": 0.1806,
+              "Precision": 0.4444
+            },
+            "Head": {
+              "AP": 0.4389,
+              "Recall": 0.4602,
+              "Precision": 0.8966
+            },
+            "Eye": {
+              "AP": 0.5126,
+              "Recall": 0.5126,
+              "Precision": 1.0,
+              "LR_Polarity_Acc": 1.0
+            }
+          },
+          "NonTarget_Negatives": {
+            "num_images": 220
+          }
+        }
+      },
+      "opt": {
+        "summary": {
+          "total_eval_frames": 930,
+          "nan_inf_count": 0,
+          "max_abs_logit": 24.969,
+          "clean_mAP": 0.5737,
+          "hard_mAP": 0.2565,
+          "overall_mAP": 0.3199,
+          "neg_FP_per_img": 0.0545,
+          "neg_clean_frame_pct": 95.45
+        },
+        "subsets": {
+          "Standard_Clean": {
+            "num_images": 180,
+            "mAP": 0.5737,
+            "Body": {
+              "AP": 0.4111,
+              "Recall": 0.4306,
+              "Precision": 0.8857
+            },
+            "Head": {
+              "AP": 0.6396,
+              "Recall": 0.669,
+              "Precision": 0.9135
+            },
+            "Eye": {
+              "AP": 0.6702,
+              "Recall": 0.7111,
+              "Precision": 0.6906,
+              "LR_Polarity_Acc": 0.9896
+            }
+          },
+          "Small_Target_<64px": {
+            "num_images": 140,
+            "mAP": 0.0934,
+            "Body": {
+              "AP": 0.1869,
+              "Recall": 0.2053,
+              "Precision": 0.8611
+            },
+            "Head": {
+              "AP": 0.0388,
+              "Recall": 0.07,
+              "Precision": 0.3182
+            },
+            "Eye": {
+              "AP": 0.0543,
+              "Recall": 0.0652,
+              "Precision": 0.2143,
+              "LR_Polarity_Acc": 1.0
+            }
+          },
+          "LowLight_HighISO": {
+            "num_images": 130,
+            "mAP": 0.1772,
+            "Body": {
+              "AP": 0.0557,
+              "Recall": 0.0608,
+              "Precision": 0.6923
+            },
+            "Head": {
+              "AP": 0.2208,
+              "Recall": 0.2245,
+              "Precision": 0.9167
+            },
+            "Eye": {
+              "AP": 0.2552,
+              "Recall": 0.3061,
+              "Precision": 0.6122,
+              "LR_Polarity_Acc": 0.9667
+            }
+          },
+          "Defocus_Motion_Blur": {
+            "num_images": 130,
+            "mAP": 0.3056,
+            "Body": {
+              "AP": 0.1918,
+              "Recall": 0.2078,
+              "Precision": 0.8
+            },
+            "Head": {
+              "AP": 0.3493,
+              "Recall": 0.3627,
+              "Precision": 0.8605
+            },
+            "Eye": {
+              "AP": 0.3756,
+              "Recall": 0.4107,
+              "Precision": 0.6479,
+              "LR_Polarity_Acc": 0.9565
+            }
+          },
+          "Cluttered_Occluded": {
+            "num_images": 130,
+            "mAP": 0.4497,
+            "Body": {
+              "AP": 0.3209,
+              "Recall": 0.3355,
+              "Precision": 0.8525
+            },
+            "Head": {
+              "AP": 0.5164,
+              "Recall": 0.531,
+              "Precision": 0.9231
+            },
+            "Eye": {
+              "AP": 0.5119,
+              "Recall": 0.5462,
+              "Precision": 0.7143,
+              "LR_Polarity_Acc": 1.0
+            }
+          },
+          "NonTarget_Negatives": {
+            "num_images": 220
+          }
+        }
+      }
+    },
+    "750_vehicle": {
+      "name": "Vehicle (PCNNP 750)",
+      "stock_file": "e7_weights/ipu/pcnnp_750_vehicle.bin",
+      "opt_file": "optimized_models/ipu/PCNNP750.BIN",
+      "stock": {
+        "summary": {
+          "total_eval_frames": 930,
+          "nan_inf_count": 0,
+          "max_abs_logit": 29.016,
+          "clean_mAP": 0.1613,
+          "hard_mAP": 0.0568,
+          "overall_mAP": 0.0777,
+          "neg_FP_per_img": 0.0182,
+          "neg_clean_frame_pct": 98.18
+        },
+        "subsets": {
+          "Standard_Clean": {
+            "num_images": 180,
+            "mAP": 0.1613,
+            "VehBody": {
+              "AP": 0.0514,
+              "Recall": 0.0564,
+              "Precision": 0.85
+            },
+            "FrontCab": {
+              "AP": 0.3825,
+              "Recall": 0.4,
+              "Precision": 0.9474
+            },
+            "RiderHelm": {
+              "AP": 0.05,
+              "Recall": 0.05,
+              "Precision": 1.0
+            }
+          },
+          "Small_Target_<64px": {
+            "num_images": 140,
+            "mAP": 0.0057,
+            "VehBody": {
+              "AP": 0.017,
+              "Recall": 0.0215,
+              "Precision": 0.75
+            },
+            "FrontCab": {
+              "AP": 0.0,
+              "Recall": 0.0,
+              "Precision": 0.0
+            },
+            "RiderHelm": {
+              "AP": 0.0,
+              "Recall": 0.0,
+              "Precision": 0.0
+            }
+          },
+          "LowLight_HighISO": {
+            "num_images": 130,
+            "mAP": 0.0193,
+            "VehBody": {
+              "AP": 0.0023,
+              "Recall": 0.0023,
+              "Precision": 1.0
+            },
+            "FrontCab": {
+              "AP": 0.0556,
+              "Recall": 0.0556,
+              "Precision": 1.0
+            },
+            "RiderHelm": {
+              "AP": 0.0,
+              "Recall": 0.0,
+              "Precision": 0.0
+            }
+          },
+          "Defocus_Motion_Blur": {
+            "num_images": 130,
+            "mAP": 0.1053,
+            "VehBody": {
+              "AP": 0.0359,
+              "Recall": 0.0383,
+              "Precision": 0.8235
+            },
+            "FrontCab": {
+              "AP": 0.28,
+              "Recall": 0.28,
+              "Precision": 1.0
+            },
+            "RiderHelm": {
+              "AP": 0.0,
+              "Recall": 0.0,
+              "Precision": 0.0
+            }
+          },
+          "Cluttered_Occluded": {
+            "num_images": 130,
+            "mAP": 0.097,
+            "VehBody": {
+              "AP": 0.0286,
+              "Recall": 0.0342,
+              "Precision": 0.7143
+            },
+            "FrontCab": {
+              "AP": 0.2623,
+              "Recall": 0.2857,
+              "Precision": 0.9091
+            },
+            "RiderHelm": {
+              "AP": 0.0,
+              "Recall": 0.0,
+              "Precision": 0.0
+            }
+          },
+          "NonTarget_Negatives": {
+            "num_images": 220
+          }
+        }
+      },
+      "opt": {
+        "summary": {
+          "total_eval_frames": 930,
+          "nan_inf_count": 0,
+          "max_abs_logit": 26.594,
+          "clean_mAP": 0.1733,
+          "hard_mAP": 0.0905,
+          "overall_mAP": 0.107,
+          "neg_FP_per_img": 0.0318,
+          "neg_clean_frame_pct": 97.27
+        },
+        "subsets": {
+          "Standard_Clean": {
+            "num_images": 180,
+            "mAP": 0.1733,
+            "VehBody": {
+              "AP": 0.0625,
+              "Recall": 0.0813,
+              "Precision": 0.6125
+            },
+            "FrontCab": {
+              "AP": 0.3825,
+              "Recall": 0.4,
+              "Precision": 0.8571
+            },
+            "RiderHelm": {
+              "AP": 0.075,
+              "Recall": 0.075,
+              "Precision": 0.6
+            }
+          },
+          "Small_Target_<64px": {
+            "num_images": 140,
+            "mAP": 0.0166,
+            "VehBody": {
+              "AP": 0.0203,
+              "Recall": 0.0323,
+              "Precision": 0.5294
+            },
+            "FrontCab": {
+              "AP": 0.0296,
+              "Recall": 0.0444,
+              "Precision": 0.5
+            },
+            "RiderHelm": {
+              "AP": 0.0,
+              "Recall": 0.0,
+              "Precision": 0.0
+            }
+          },
+          "LowLight_HighISO": {
+            "num_images": 130,
+            "mAP": 0.0761,
+            "VehBody": {
+              "AP": 0.0232,
+              "Recall": 0.0315,
+              "Precision": 0.6087
+            },
+            "FrontCab": {
+              "AP": 0.1764,
+              "Recall": 0.1944,
+              "Precision": 0.6364
+            },
+            "RiderHelm": {
+              "AP": 0.0286,
+              "Recall": 0.0286,
+              "Precision": 1.0
+            }
+          },
+          "Defocus_Motion_Blur": {
+            "num_images": 130,
+            "mAP": 0.1514,
+            "VehBody": {
+              "AP": 0.0451,
+              "Recall": 0.0519,
+              "Precision": 0.76
+            },
+            "FrontCab": {
+              "AP": 0.3378,
+              "Recall": 0.34,
+              "Precision": 0.85
+            },
+            "RiderHelm": {
+              "AP": 0.0714,
+              "Recall": 0.0714,
+              "Precision": 1.0
+            }
+          },
+          "Cluttered_Occluded": {
+            "num_images": 130,
+            "mAP": 0.1178,
+            "VehBody": {
+              "AP": 0.0354,
+              "Recall": 0.0548,
+              "Precision": 0.5455
+            },
+            "FrontCab": {
+              "AP": 0.2623,
+              "Recall": 0.2857,
+              "Precision": 0.8333
+            },
+            "RiderHelm": {
+              "AP": 0.0556,
+              "Recall": 0.0667,
+              "Precision": 0.6667
+            }
+          },
+          "NonTarget_Negatives": {
+            "num_images": 220
+          }
+        }
+      }
+    }
+  },
+  "evaluation_notes": {
+    "latency_overhead_ms": 0.0,
+    "numerical_precision": "FP16"
+  }
+}

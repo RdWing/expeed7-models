@@ -1,0 +1,320 @@
+{
+  "benchmark_suite": "EXPEED 7 NeuPro-S Auto-Mode Detectors (Strictly Unseen Held-Out Evaluation)",
+  "datasets": "COCO val2017 + CUB-200-2011 test + Imagenette2-320 val (zero overlap with training/validation)",
+  "models": {
+    "qdata_animal": {
+      "name": "Animal Detector (NeuPro-S INT16)",
+      "stock_file": "e7_weights/neupro_s/qdata_animal.bin",
+      "opt_file": "optimized_models/neupro_s/QDATA_ANI.BIN",
+      "total_unseen_evaluations": 1400,
+      "stock": {
+        "standard_clean": {
+          "n_images": 500,
+          "tp": 265,
+          "fp": 64,
+          "fn": 591,
+          "precision_pct": 80.55,
+          "recall_pct": 30.96,
+          "f1_pct": 44.73,
+          "image_detect_rate_pct": 61.0,
+          "subpart_dets": 395,
+          "wraps": 2234,
+          "cub_bird_head_recall_pct": 66.33,
+          "cub_bird_eye_recall_pct": 54.33
+        },
+        "small_target_lt64": {
+          "n_images": 150,
+          "tp": 15,
+          "fp": 26,
+          "fn": 178,
+          "precision_pct": 36.59,
+          "recall_pct": 7.77,
+          "f1_pct": 12.82,
+          "image_detect_rate_pct": 14.0,
+          "subpart_dets": 26,
+          "wraps": 76
+        },
+        "low_light_high_iso": {
+          "n_images": 150,
+          "tp": 1,
+          "fp": 0,
+          "fn": 280,
+          "precision_pct": 100.0,
+          "recall_pct": 0.36,
+          "f1_pct": 0.71,
+          "image_detect_rate_pct": 0.67,
+          "subpart_dets": 0,
+          "wraps": 0,
+          "cub_bird_head_recall_pct": 0.0,
+          "cub_bird_eye_recall_pct": 0.0
+        },
+        "defocus_motion_blur": {
+          "n_images": 150,
+          "tp": 46,
+          "fp": 12,
+          "fn": 235,
+          "precision_pct": 79.31,
+          "recall_pct": 16.37,
+          "f1_pct": 27.14,
+          "image_detect_rate_pct": 39.33,
+          "subpart_dets": 46,
+          "wraps": 12,
+          "cub_bird_head_recall_pct": 28.07,
+          "cub_bird_eye_recall_pct": 17.74
+        },
+        "cluttered_occluded": {
+          "n_images": 150,
+          "tp": 58,
+          "fp": 28,
+          "fn": 223,
+          "precision_pct": 67.44,
+          "recall_pct": 20.64,
+          "f1_pct": 31.61,
+          "image_detect_rate_pct": 47.33,
+          "subpart_dets": 72,
+          "wraps": 428,
+          "cub_bird_head_recall_pct": 45.61,
+          "cub_bird_eye_recall_pct": 32.26
+        },
+        "non_target_negatives": {
+          "n_images": 300,
+          "total_fp_boxes": 41,
+          "fp_per_img": 0.1367,
+          "zero_fp_frame_rate_pct": 87.33,
+          "wraps": 1694
+        }
+      },
+      "opt": {
+        "standard_clean": {
+          "n_images": 500,
+          "tp": 333,
+          "fp": 52,
+          "fn": 523,
+          "precision_pct": 86.49,
+          "recall_pct": 38.9,
+          "f1_pct": 53.67,
+          "image_detect_rate_pct": 70.6,
+          "subpart_dets": 637,
+          "wraps": 0,
+          "cub_bird_head_recall_pct": 72.36,
+          "cub_bird_eye_recall_pct": 81.25
+        },
+        "small_target_lt64": {
+          "n_images": 150,
+          "tp": 59,
+          "fp": 14,
+          "fn": 134,
+          "precision_pct": 80.82,
+          "recall_pct": 30.57,
+          "f1_pct": 44.36,
+          "image_detect_rate_pct": 42.67,
+          "subpart_dets": 38,
+          "wraps": 0
+        },
+        "low_light_high_iso": {
+          "n_images": 150,
+          "tp": 31,
+          "fp": 1,
+          "fn": 250,
+          "precision_pct": 96.88,
+          "recall_pct": 11.03,
+          "f1_pct": 19.81,
+          "image_detect_rate_pct": 28.67,
+          "subpart_dets": 52,
+          "wraps": 0,
+          "cub_bird_head_recall_pct": 14.04,
+          "cub_bird_eye_recall_pct": 27.42
+        },
+        "defocus_motion_blur": {
+          "n_images": 150,
+          "tp": 81,
+          "fp": 11,
+          "fn": 200,
+          "precision_pct": 88.04,
+          "recall_pct": 28.83,
+          "f1_pct": 43.43,
+          "image_detect_rate_pct": 66.0,
+          "subpart_dets": 120,
+          "wraps": 0,
+          "cub_bird_head_recall_pct": 43.86,
+          "cub_bird_eye_recall_pct": 61.29
+        },
+        "cluttered_occluded": {
+          "n_images": 150,
+          "tp": 84,
+          "fp": 21,
+          "fn": 197,
+          "precision_pct": 80.0,
+          "recall_pct": 29.89,
+          "f1_pct": 43.52,
+          "image_detect_rate_pct": 61.33,
+          "subpart_dets": 149,
+          "wraps": 0,
+          "cub_bird_head_recall_pct": 49.12,
+          "cub_bird_eye_recall_pct": 59.68
+        },
+        "non_target_negatives": {
+          "n_images": 300,
+          "total_fp_boxes": 17,
+          "fp_per_img": 0.0567,
+          "zero_fp_frame_rate_pct": 95.0,
+          "wraps": 0
+        }
+      },
+      "quantization_metrics": {
+        "exact_bytes": 1083248,
+        "signed16_wraps_stock": 4444,
+        "signed16_wraps_opt": 0
+      }
+    },
+    "qdata_vehicle": {
+      "name": "Vehicle Detector (NeuPro-S INT16)",
+      "stock_file": "e7_weights/neupro_s/qdata_vehicle.bin",
+      "opt_file": "optimized_models/neupro_s/QDATA_VEH.BIN",
+      "total_unseen_evaluations": 1349,
+      "stock": {
+        "standard_clean": {
+          "n_images": 449,
+          "tp": 125,
+          "fp": 12,
+          "fn": 1055,
+          "precision_pct": 91.24,
+          "recall_pct": 10.59,
+          "f1_pct": 18.98,
+          "image_detect_rate_pct": 35.63,
+          "subpart_dets": 76,
+          "wraps": 1454
+        },
+        "small_target_lt64": {
+          "n_images": 150,
+          "tp": 2,
+          "fp": 0,
+          "fn": 229,
+          "precision_pct": 100.0,
+          "recall_pct": 0.87,
+          "f1_pct": 1.72,
+          "image_detect_rate_pct": 1.33,
+          "subpart_dets": 1,
+          "wraps": 188
+        },
+        "low_light_high_iso": {
+          "n_images": 150,
+          "tp": 1,
+          "fp": 0,
+          "fn": 417,
+          "precision_pct": 100.0,
+          "recall_pct": 0.24,
+          "f1_pct": 0.48,
+          "image_detect_rate_pct": 1.33,
+          "subpart_dets": 1,
+          "wraps": 8
+        },
+        "defocus_motion_blur": {
+          "n_images": 150,
+          "tp": 17,
+          "fp": 0,
+          "fn": 401,
+          "precision_pct": 100.0,
+          "recall_pct": 4.07,
+          "f1_pct": 7.82,
+          "image_detect_rate_pct": 26.0,
+          "subpart_dets": 29,
+          "wraps": 106
+        },
+        "cluttered_occluded": {
+          "n_images": 150,
+          "tp": 27,
+          "fp": 4,
+          "fn": 391,
+          "precision_pct": 87.1,
+          "recall_pct": 6.46,
+          "f1_pct": 12.03,
+          "image_detect_rate_pct": 23.33,
+          "subpart_dets": 19,
+          "wraps": 288
+        },
+        "non_target_negatives": {
+          "n_images": 300,
+          "total_fp_boxes": 10,
+          "fp_per_img": 0.0333,
+          "zero_fp_frame_rate_pct": 96.67,
+          "wraps": 485
+        }
+      },
+      "opt": {
+        "standard_clean": {
+          "n_images": 449,
+          "tp": 267,
+          "fp": 95,
+          "fn": 913,
+          "precision_pct": 73.76,
+          "recall_pct": 22.63,
+          "f1_pct": 34.63,
+          "image_detect_rate_pct": 59.91,
+          "subpart_dets": 124,
+          "wraps": 0
+        },
+        "small_target_lt64": {
+          "n_images": 150,
+          "tp": 38,
+          "fp": 5,
+          "fn": 193,
+          "precision_pct": 88.37,
+          "recall_pct": 16.45,
+          "f1_pct": 27.74,
+          "image_detect_rate_pct": 26.67,
+          "subpart_dets": 3,
+          "wraps": 0
+        },
+        "low_light_high_iso": {
+          "n_images": 150,
+          "tp": 46,
+          "fp": 14,
+          "fn": 372,
+          "precision_pct": 76.67,
+          "recall_pct": 11.0,
+          "f1_pct": 19.25,
+          "image_detect_rate_pct": 38.67,
+          "subpart_dets": 25,
+          "wraps": 0
+        },
+        "defocus_motion_blur": {
+          "n_images": 150,
+          "tp": 60,
+          "fp": 19,
+          "fn": 358,
+          "precision_pct": 75.95,
+          "recall_pct": 14.35,
+          "f1_pct": 24.14,
+          "image_detect_rate_pct": 46.0,
+          "subpart_dets": 39,
+          "wraps": 0
+        },
+        "cluttered_occluded": {
+          "n_images": 150,
+          "tp": 68,
+          "fp": 26,
+          "fn": 350,
+          "precision_pct": 72.34,
+          "recall_pct": 16.27,
+          "f1_pct": 26.56,
+          "image_detect_rate_pct": 45.33,
+          "subpart_dets": 35,
+          "wraps": 0
+        },
+        "non_target_negatives": {
+          "n_images": 300,
+          "total_fp_boxes": 14,
+          "fp_per_img": 0.0467,
+          "zero_fp_frame_rate_pct": 95.33,
+          "wraps": 0
+        }
+      },
+      "quantization_metrics": {
+        "exact_bytes": 1042864,
+        "signed16_wraps_stock": 2529,
+        "signed16_wraps_opt": 0
+      }
+    }
+  }
+}
