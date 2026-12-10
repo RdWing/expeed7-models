@@ -9,9 +9,9 @@ An offline measurement of Nikon's stock Z6III detectors, the replacement models 
 | Detector | Used in | Stock | Upstream | Ours | Verdict |
 | --- | --- | --- | --- | --- | --- |
 | People | Auto, People | 73% found | 75% found, 60% in the dark (stock 44%) | unchanged | Keep upstream |
-| Auto animal | Auto | 53% found, 81% clean | 40% found, 97% clean | 45% found, 95% clean | Ours: confidence raised a little |
+| Auto animal | Auto; Animal (stills, AF held) | 53% found, 81% clean | 40% found, 97% clean | 43% found, 96% clean | Ours: small box sizes raised, one large size lowered (modest gain) |
 | Auto vehicle | Auto | 35% found, 98% clean | 64% found, 81% clean | 36% found, 99% clean; 20% in the dark (stock 2%) | Ours: confidence lowered |
-| Birds | Birds | 99% body, 82% eye, 74% clean | V3: 92% body, 90% eye, 99% clean | 95% body, 93% eye, 98% clean | Ours: V3 with confidence +0.5 |
+| Birds | Birds | 99% body, 82% eye, 74% clean | V3: 92% body, 90% eye, 99% clean | 94% body, 93% eye, 96% clean | Ours: V3 with confidence raised per box size |
 | Animal | Animal | 39% found | 42% found, 11% in the dark (stock 1%) | unchanged | Keep upstream |
 | Vehicle | Vehicle | 27% found | 42% found, 17% in the dark (stock 0.5%) | unchanged | Keep upstream |
 | Airplanes | Airplanes | 71% found, 98.5% clean | 85% found, 93% clean | unchanged | Keep upstream |
@@ -22,7 +22,50 @@ Three things stand out:
 
 1. **Upstream is a real improvement in poor light, in every detector.** Three stops under, stock finds almost nothing with the animal and vehicle detectors; upstream finds 10–50%.
 2. **In Auto mode, upstream's vehicle model puts a box on about one frame in five that has no vehicle in it** (stock: one in forty). Its extra good-light finds come from firing more readily, not from seeing better. Pulling its confidence back removes the false alarms and keeps the gains in noise and low light.
-3. **Nikon's stock bird model fires on a quarter of frames with no bird.** Upstream's V3 nearly eliminates that but loses small and dark birds. A small confidence increase on V3 gets most of them back and still leaves 98% of no-bird frames clean.
+3. **Nikon's stock bird model fires on a quarter of frames with no bird.** Upstream's V3 nearly eliminates that but loses small and dark birds. A small confidence increase on V3 gets most of them back and still leaves 96% of no-bird frames clean (90% while AF is active, when the camera lowers its thresholds).
+
+## Update: more camera states (bird and Auto animal files revised)
+
+After the first version of this report, three more things about how the camera scores detections came to light. The first was traced by the author of the replacement models on Z8 C3.11 and agrees with a static reading of Z6III C2.01; the other two are from the Z6III reading. None is checked on a camera.
+
+1. **Birds mode lowers its thresholds while AF is active** (half-press or AF-ON, not manual focus): bird body 600 and whole bird 400 instead of 800; head and eyes unchanged. The state is latched. In video with full-time AF it is likely the normal state.
+2. **Starting to follow something new needs more than being accepted.** In that Birds state a new track needs a body above 700 or a head above 800, and the whole-bird class cannot start one. For people with nothing followed yet: torso above 900, face or head above 800.
+3. **Which detector runs depends on stills or video.** The two Auto-mode files never run in video; there Auto rotates the People, Animal and Vehicle detectors and scores them at Auto's 950. In stills with AF held, the Auto animal file also serves Animal mode (thresholds 900 for animal body and head, 800 for bird body and head) and the Auto vehicle file serves Vehicle mode (950, same as Auto).
+
+The first bird file here (V3 with +0.5 on all five box sizes) was tuned without the first two points, and the first Auto animal file without the third. Both were re-searched and replaced. Figures below are percent of photos, averaged over the five photo versions.
+
+**Birds** (`PCNNP744_V3_CAL.BIN`: presence +0.75, +0.25 on the two fine box sizes, +0.25, 0, 0 on the three coarse ones)
+
+| File | Eye found | Bird found | No-bird frames clean, AF idle | AF active: nothing that could start a track | AF active: no box at all |
+| --- | --- | --- | --- | --- | --- |
+| Stock | 51.5 | 93.6 | 51.3 | 51.7 | 36.9 |
+| Upstream V2 | 72.3 | 86.0 | 93.1 | 86.2 | 74.2 |
+| Upstream V3 | 68.3 | 80.4 | 98.8 | 97.1 | 94.9 |
+| First version (V3 +0.5 everywhere) | 74.9 | 86.8 | 96.4 | 91.1 | 81.2 |
+| **Ours** (per box size) | 77.2 | 85.3 | 95.7 | 95.3 | 90.3 |
+
+![Bird clean, AF active](charts/bird_clean_af.svg)
+![Bird clean, AF active, track start](charts/bird_clean_af_start.svg)
+
+What the search showed: shifting the per-part scores (body, head, eye classes) changes almost nothing, because V3 is already sure which part it sees. Only the presence value matters, and there is one per box size. The smallest size is in effect the eye detector, the next the head, the three coarse ones bodies. False alarms that can start a track come almost entirely from body-sized boxes, so the eye size can be raised a lot and the large body sizes are left alone. The first version's claim of being "almost as quiet as V3" did not hold with AF active (81% against 95%); the revised file is at 90% and finds more eyes. Plain V3 remains the quietest choice.
+
+**Auto animal** (`QDATA_ANI_CAL.BIN`: objectness +0.75, +0.75 on the fine anchors, −0.25 on the first coarse anchor)
+
+| File | Auto (950): found / clean | Lower thresholds (900 / 800): found / clean |
+| --- | --- | --- |
+| Stock | 31.0 / 81.8 | 43.5 / 66.1 |
+| Upstream | 26.4 / 95.3 | 69.1 / 49.4 |
+| First version (+0.75, +0.75, 0, +0.25) | 34.1 / 90.9 | 73.8 / 42.0 |
+| **Ours** | 31.4 / 91.8 | 66.3 / 54.0 |
+
+![Auto animal, lower thresholds, found](charts/auto_animal_low_found.svg)
+![Auto animal, lower thresholds, clean](charts/auto_animal_low_clean.svg)
+
+At the lower thresholds most false alarms come from one coarse anchor. Lowering it a little while keeping the fine anchors raised gives a file that finds more than upstream in Auto and is somewhat cleaner than upstream at the lower thresholds. The gain is modest; upstream unchanged is a reasonable choice too. A quieter variant (+0.5, +0.5, −0.25, 0) measured 28.1 / 93.9 and 63.3 / 60.5.
+
+**Unchanged by this:** Auto vehicle (same threshold in Auto and Vehicle modes; the followed state scores within a point for all three files). People: at the track-start gate upstream's good-light lead over stock shrinks to a point (66% against 65% found) and its low-light lead holds (45% against 31% three stops under). The Animal and Vehicle accelerator models at Auto's 950 (video): level with stock in good light, well ahead in the dark.
+
+Code and raw results for this section: `exp_bird_search.py`, `make_adjusted_anchor.py`, `cdnn/states_animal.py`, `cdnn/states_animal_grid.py`, `results/state-survey/`. The sections below are the original report; its bird and Auto animal charts now show the revised files in the idle / Auto state.
 
 ## How the camera decides, and why that matters
 
@@ -38,7 +81,7 @@ Each detector outputs boxes with a score from 0 to 1000. The camera then applies
 | Vehicle, Airplanes modes, not yet followed | 950 |
 | Animal or vehicle already being followed | 800 |
 
-Auto never runs the bird or airplane detectors. It runs the people detector plus the two Auto models (animal and vehicle), on alternate frames.
+Auto never runs the bird or airplane detectors. In stills with AF held it runs the people detector plus the two Auto models (animal and vehicle), on alternate frames; in video it rotates the people, animal and vehicle accelerator models instead (see the update section).
 
 The thresholds stored next to the models (941, 981, …) are *not* what the camera uses for bodies and heads. A model tuned against those lands at the wrong operating point; that is what the adjusted files correct. They change three or four confidence values in the model's last layer and nothing else.
 
@@ -52,7 +95,7 @@ The thresholds stored next to the models (941, 981, …) are *not* what the came
 ![Auto animal found](charts/auto_animal_found.svg)
 ![Auto animal clean](charts/auto_animal_clean.svg)
 
-**Why:** here upstream errs the other way. Against Auto's strict 950 it is too cautious and picks up fewer new animals than stock in good light. Raising its confidence slightly gives more finds than upstream in every condition while keeping false alarms well below stock in good light, noise and blur. The cost is a few more false alarms than stock in the dark, where stock is quiet mostly because it sees nothing.
+**Why:** here upstream errs the other way. Against Auto's strict 950 it is too cautious and picks up fewer new animals than stock in good light. Raising its confidence on the small box sizes gives more finds than upstream in every condition while keeping false alarms well below stock in good light, noise and blur. The cost is a few more false alarms than stock in the dark, where stock is quiet mostly because it sees nothing.
 
 ![People found](charts/people_found.svg)
 
@@ -66,9 +109,9 @@ The thresholds stored next to the models (941, 981, …) are *not* what the came
 
 Upstream offers two bird files. Both find eyes more often than stock and fire far less on frames without a bird. V2 keeps more bodies; V3 is the quietest.
 
-**Why ours:** V3 reports the body through one "whole bird" class, and its confidence in that class sits close to the camera's 800 threshold, so small and dark birds fall just under it. Raising five confidence values by 0.5 moves them over. The result finds bodies about as often as V2, finds eyes more often than either, and stays almost as quiet as V3.
+**Why ours:** V3's confidence sits close to the camera's 800 threshold, so small and dark birds and their eyes fall just under it. Raising the confidence of the eye-sized boxes by 0.75 and of the head-sized and smallest body-sized boxes by 0.25 moves many of them over. The result finds bodies about as often as V2, finds eyes more often than either, and sits between V2 and V3 for quietness (see the update section for the AF-active state).
 
-On everyday photos (birds that are small in the frame, flocks, partly hidden birds) stock still finds a bird more often: 52% against 38% for ours and for V2, and 33% for V3. That is the price of the 98% clean rate; stock gets there by also accepting something in a quarter of frames with no bird.
+On everyday photos (birds that are small in the frame, flocks, partly hidden birds) stock still finds a bird more often: 52% against 38% for ours and for V2, and 33% for V3. That is the price of the 96% clean rate; stock gets there by also accepting something in a quarter of frames with no bird.
 
 ## Animal, Vehicle and Airplanes modes
 
@@ -84,7 +127,7 @@ Upstream is ahead of stock in every condition for all three. Empty frames stay a
 
 - **Mixing stock and upstream weights.** A weighted average of the two is a working model, but it lands in between them on every measure.
 - **Fine-tuning.** Each model was trained to give its good-light answer on darkened, noisy and blurred copies of 2,400–3,600 separate photos, with hand-drawn outlines used to silence false alarms. The tuned models found more subjects but fired more on empty frames; at an equal false-alarm rate they were level with upstream. Upstream's models are already well trained, and a short fine-tune on a few thousand photos does not improve on them.
-- **Per-class and per-box-size adjustments** gave at most one or two points over one overall confidence change.
+- **Per-class adjustments** gave at most one or two points over one overall confidence change. Per-box-size adjustments did the same when judged at one camera state only; judged across the states in the update section they are what the revised bird and Auto animal files use.
 
 ## How it was measured
 
@@ -108,19 +151,20 @@ Upstream is ahead of stock in every condition for all three. Empty frames stay a
 | `pcnn.py`, `runner.py`, `exact.py`, `decode.py`, `host.py` | Model file reader, fast and bit-exact runners, the camera's decoding and thresholds |
 | `bench.py`, `bench_cub.py`, `rescore.py`, `analyze.py` | Test runs and scoring for the five accelerator detectors |
 | `cdnn/` | Runner, decoder, tests and adjustment tool for the two Auto detectors |
-| `make_adjusted.py`, `cdnn/make_adjusted_cdnn.py` | Write the adjusted files from the upstream files |
+| `make_adjusted.py`, `make_adjusted_anchor.py`, `cdnn/make_adjusted_cdnn.py` | Write the adjusted files from the upstream files |
+| `exp_bird_search.py`, `cdnn/states_animal.py`, `cdnn/states_animal_grid.py` | The searches behind the update section |
 | `tnet.py`, `train.py`, `evalkit.py`, `exp_*.py` | The fine-tuning and blending experiments |
 | `results/` | Raw results, compressed |
 
 Recreate the adjusted files from the upstream ones:
 
 ```
-python make_adjusted.py ../e7_weights/ipu/pcnnp_744_bird.bin ../optimized_models/ipu/PCNNP744_V3.BIN 0.5 PCNNP744_V3_CAL.BIN
-python cdnn/make_adjusted_cdnn.py animal  ../optimized_models/neupro_s/QDATA_ANI.BIN QDATA_ANI_CAL.BIN 0,0,4=+0.75 0,1,4=+0.75 1,1,4=+0.25
+python make_adjusted_anchor.py ../e7_weights/ipu/pcnnp_744_bird.bin ../optimized_models/ipu/PCNNP744_V3.BIN PCNNP744_V3_CAL.BIN 0.75 0.25 0.25 0 0
+python cdnn/make_adjusted_cdnn.py animal  ../optimized_models/neupro_s/QDATA_ANI.BIN QDATA_ANI_CAL.BIN 0,0,4=+0.75 0,1,4=+0.75 1,0,4=-0.25
 python cdnn/make_adjusted_cdnn.py vehicle ../optimized_models/neupro_s/QDATA_VEH.BIN QDATA_VEH_CAL.BIN
 ```
 
-These three commands reproduce `optimized_models/ipu/PCNNP744_V3_CAL.BIN`, `optimized_models/neupro_s/QDATA_ANI_CAL.BIN` and `optimized_models/neupro_s/QDATA_VEH_CAL.BIN` byte for byte (check with `SHA256SUMS.txt`). In this report "ours" for Birds, Auto animal (cautious) and Auto vehicle means these files.
+These three commands reproduce `optimized_models/ipu/PCNNP744_V3_CAL.BIN`, `optimized_models/neupro_s/QDATA_ANI_CAL.BIN` and `optimized_models/neupro_s/QDATA_VEH_CAL.BIN` byte for byte (check with `SHA256SUMS.txt`). In this report "ours" for Birds, Auto animal and Auto vehicle means these files.
 
 The score tables are read from your own copy of the firmware; no firmware or Nikon model data is in this folder.
 

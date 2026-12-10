@@ -128,11 +128,11 @@ Three alternative files, contributed in addition to the 13 models above. Each is
 
 | File | Derived from | Change | Found / empty frames clean, good light | Same, 3 stops under |
 |---|---|---|---|---|
-| `optimized_models/ipu/PCNNP744_V3_CAL.BIN` | `PCNNP744_V3.BIN` | presence bias `+0.5` on all 5 box sizes | body `94.7%`, eye `92.8%`, clean `97.5%` (v3: `92.4` / `90.3` / `99.2`; v2: `93.5` / `92.0` / `95.2`) | body `85.9%`, eye `69.9%`, clean `94.0%` (v3: `78.6` / `60.2` / `97.5`) |
-| `optimized_models/neupro_s/QDATA_ANI_CAL.BIN` | `QDATA_ANI.BIN` | objectness bias `+0.75, +0.75, 0, +0.25` | `44.6%` / `95.2%` (opt: `39.7` / `97.0`; stock: `52.6` / `80.8`) | `26.8%` / `88.2%` (opt: `18.8` / `95.5`; stock: `4.9` / `93.2`) |
+| `optimized_models/ipu/PCNNP744_V3_CAL.BIN` | `PCNNP744_V3.BIN` | presence bias `+0.75, +0.25` (fine map: eye, head sizes), `+0.25, 0, 0` (coarse map: body sizes) | body `94.2%`, eye `92.8%`, clean `96.0%` (v3: `92.4` / `90.3` / `99.2`; v2: `93.5` / `92.0` / `95.2`) | body `84.6%`, eye `72.9%`, clean `94.2%` (v3: `78.6` / `60.2` / `97.5`) |
+| `optimized_models/neupro_s/QDATA_ANI_CAL.BIN` | `QDATA_ANI.BIN` | objectness bias `+0.75, +0.75, -0.25, 0` | `42.8%` / `95.8%` (opt: `39.7` / `97.0`; stock: `52.6` / `80.8`) | `23.5%` / `89.2%` (opt: `18.8` / `95.5`; stock: `4.9` / `93.2`) |
 | `optimized_models/neupro_s/QDATA_VEH_CAL.BIN` | `QDATA_VEH.BIN` | objectness bias `-0.75, -1.0, -1.0, -0.5` | `36.1%` / `98.8%` (opt: `64.2` / `80.5`; stock: `35.0` / `97.5`) | `19.9%` / `97.8%` (opt: `51.6` / `82.2`; stock: `1.6` / `99.8`) |
 
-- **When to pick them**: `PCNNP744_V3_CAL.BIN` as a single bird file between v2 and v3 (v2-level recall, close to v3-level quietness). `QDATA_VEH_CAL.BIN` if Auto mode shows vehicle boxes on scenes with no vehicle. `QDATA_ANI_CAL.BIN` if Auto mode is slow to pick up animals.
+- **When to pick them**: `PCNNP744_V3_CAL.BIN` as a single bird file between v2 and v3: v2-level body recall, the best eye rate of the three, and between v2 and v3 for quietness. While AF is active the camera lowers its Birds thresholds (body 600, whole bird 400); in that state it keeps `90%` of no-bird frames free of any box (v3 `95%`, v2 `74%`, average of five conditions), and `95%` free of a box that could start a new track (v3 `97%`, v2 `86%`). `QDATA_VEH_CAL.BIN` if Auto mode shows vehicle boxes on scenes with no vehicle. `QDATA_ANI_CAL.BIN` if Auto mode is slow to pick up animals; the gain over `QDATA_ANI.BIN` is modest (see `measurement/`).
 - **Caveat**: the two `QDATA_*_CAL` results depend on the NeuPro-S leaky-ReLU slope being `1/8`, which is inferred from the stock files, not read from the processor.
 
 ---
