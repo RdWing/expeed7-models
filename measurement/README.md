@@ -79,7 +79,7 @@ In video and in stills with no AF button held, Auto, Animal and Vehicle run the 
 
 Vehicles that fill much of the frame score just under 950 with the upstream file; raising only the largest box size moves them over at almost no cost in false alarms, and lowering the second fine size pays that cost back. The gain holds on both halves of the photos (found +5.4 and +3.4, clean −0.6 and −0.3). Costs: small vehicles 14.5 against 16.7, blurred no-vehicle frames 95.8 against 98.2 clean. Largest size +1.5 instead gives 35.1 / 94.7.
 
-For the animal model (740) no setting was better on both counts across its states (Auto 950: upstream 16.8 / 94.5; Animal 900 / 800: 25.3 / 89.2); changes trade finds for false alarms about one for one. For the airplane model (754, 97 photos with an airplane) the best candidates gained under 2 points on one half of the photos and nothing on the other. Both stay as upstream ships them.
+For the animal model (740) no setting was better on both counts across its states (Auto 950: upstream 16.8 / 94.5; Animal 900 / 800: 25.3 / 89.2); changes trade finds for false alarms about one for one. For the airplane model (754, 93 photos with an airplane) the best candidates gained under 2 points on one half of the photos and nothing on the other. Both stay as upstream ships them.
 
 **Unchanged by this:** Auto vehicle (same threshold in Auto and Vehicle modes; the followed state scores within a point for all three files). People: at the track-start gate upstream's good-light lead over stock shrinks to a point (66% against 65% found) and its low-light lead holds (45% against 31% three stops under). The Animal and Vehicle accelerator models at Auto's 950 (video): level with stock in good light, well ahead in the dark.
 
