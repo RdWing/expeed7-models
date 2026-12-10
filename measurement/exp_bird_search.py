@@ -8,6 +8,7 @@ the head outputs (a bias offset on the last layer is an additive shift of that
 output channel). Offsets: presence channel (all classes), the three body-type
 classes (0, 4, 5) together, and class 5 (whole bird) alone.
 Usage: exp_bird_search.py <variant file name> <out json> [procs]
+Set E7_ANCH=1 to search presence offsets per box size instead (five values per spec); E7_GRID overrides the grid.
 Env as evalkit: E7_COCO, E7_CUB, E7_OUT (bench_744.json, cub_744.json), E7_MODELS, E7_MAIN.
 """
 import sys, json, itertools, os
@@ -89,8 +90,15 @@ if __name__ == '__main__':
     body = S.stock_body if fn == 'stock' else runner.load_pair(evalkit.ROOT, '744', fn)[1]
     H = S.heads(body)
     print('heads done', flush=True)
-    grid = json.loads(os.environ['E7_GRID']) if os.environ.get('E7_GRID') else [
-        list(s) for s in itertools.product((0, 0.25, 0.5, 0.75, 1.0), (0, -0.25, -0.5, -0.75, -1.0), (0, -0.5, -1.0))]
+    if os.environ.get('E7_GRID'):
+        grid = json.loads(os.environ['E7_GRID'])
+    elif ANCH:      # per-box-size presence offsets: fine map sizes 0, 1; coarse map size 0; coarse sizes 1 and 2 together
+        grid = [[a0, a1, a2, a3, a3] for a0, a1, a2, a3 in itertools.product(
+            (0, 0.5, 0.75, 1.0), (0, 0.25, 0.5, 0.75), (0, 0.25, 0.5), (0, 0.25, 0.5))]
+    else:
+        grid = [list(s) for s in itertools.product((0, 0.25, 0.5, 0.75, 1.0), (0, -0.25, -0.5, -0.75, -1.0), (0, -0.5, -1.0))]
+    if ANCH and any(len(g) != 5 for g in grid):
+        raise SystemExit('E7_ANCH needs five offsets per spec (two fine-map sizes, three coarse-map sizes)')
     torch.set_num_threads(1)
     res = []
     with mp.get_context('fork').Pool(procs) as pool:
