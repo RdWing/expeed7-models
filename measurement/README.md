@@ -13,7 +13,7 @@ An offline measurement of Nikon's stock Z6III detectors, the replacement models 
 | Auto vehicle | Auto | 35% found, 98% clean | 64% found, 81% clean | 36% found, 99% clean; 20% in the dark (stock 2%) | Ours: confidence lowered |
 | Birds | Birds | 99% body, 82% eye, 74% clean | V3: 92% body, 90% eye, 99% clean | 94% body, 93% eye, 96% clean | Ours: V3 with confidence raised per box size |
 | Animal | Animal | 39% found | 42% found, 11% in the dark (stock 1%) | unchanged | Keep upstream |
-| Vehicle | Vehicle | 27% found | 42% found, 17% in the dark (stock 0.5%) | unchanged | Keep upstream |
+| Vehicle | Vehicle; Auto in video | 27% found | 42% found, 17% in the dark (stock 0.5%) | 48% found, 24% in the dark | Ours (optional): largest box size raised |
 | Airplanes | Airplanes | 71% found, 98.5% clean | 85% found, 93% clean | unchanged | Keep upstream |
 
 "Found" is the share of photos with the subject in which the camera would accept a detection that sits on the subject. "Clean" is the share of photos *without* the subject in which the camera would accept nothing; the gap to 100% is the false-alarm rate. Figures are for good light unless stated.
@@ -65,9 +65,25 @@ The "could start a track" column assumes eye boxes cannot start a track. That is
 
 At the lower thresholds most false alarms come from one coarse anchor. Lowering it a little while keeping the fine anchors raised gives a file that finds more than upstream in Auto and is somewhat cleaner than upstream at the lower thresholds. The gain is modest; upstream unchanged is a reasonable choice too. A quieter variant (+0.5, +0.5, −0.25, 0) measured 28.1 / 93.9 and 63.3 / 60.5.
 
+**Vehicle and Animal accelerator models** (`PCNNP750_CAL.BIN`: presence 0, −0.5 on the fine box sizes, 0, +1.0 on the coarse ones)
+
+In video and in stills with no AF button held, Auto, Animal and Vehicle run the accelerator models, so the same per-box-size search was run on 740, 750 and 754 at every state that scores them.
+
+| Vehicle model (950 in Vehicle and in Auto) | All five versions | Good light | 3 stops under | Small |
+| --- | --- | --- | --- | --- |
+| Stock | 11.8 / 99.3 | 27.2 / 99.2 | 0.5 / 100 | 6.5 / 99.0 |
+| Upstream | 26.2 / 97.7 | 42.2 / 99.0 | 16.9 / 97.0 | 16.7 / 98.8 |
+| **Ours** | 30.7 / 97.2 | 47.6 / 98.2 | 23.7 / 97.5 | 14.5 / 99.2 |
+
+![Vehicle clean](charts/vehicle_clean.svg)
+
+Vehicles that fill much of the frame score just under 950 with the upstream file; raising only the largest box size moves them over at almost no cost in false alarms, and lowering the second fine size pays that cost back. The gain holds on both halves of the photos (found +5.4 and +3.4, clean −0.6 and −0.3). Costs: small vehicles 14.5 against 16.7, blurred no-vehicle frames 95.8 against 98.2 clean. Largest size +1.5 instead gives 35.1 / 94.7.
+
+For the animal model (740) no setting was better on both counts across its states (Auto 950: upstream 16.8 / 94.5; Animal 900 / 800: 25.3 / 89.2); changes trade finds for false alarms about one for one. For the airplane model (754, 97 photos with an airplane) the best candidates gained under 2 points on one half of the photos and nothing on the other. Both stay as upstream ships them.
+
 **Unchanged by this:** Auto vehicle (same threshold in Auto and Vehicle modes; the followed state scores within a point for all three files). People: at the track-start gate upstream's good-light lead over stock shrinks to a point (66% against 65% found) and its low-light lead holds (45% against 31% three stops under). The Animal and Vehicle accelerator models at Auto's 950 (video): level with stock in good light, well ahead in the dark.
 
-Code and raw results for this section: `exp_bird_search.py`, `make_adjusted_anchor.py`, `cdnn/states_animal.py`, `cdnn/states_animal_grid.py`, `results/state-survey/`. The sections below are the original report; its bird and Auto animal charts now show the revised files in the idle / Auto state.
+Code and raw results for this section: `exp_pcnn_search.py`, `exp_bird_search.py`, `make_adjusted_anchor.py`, `cdnn/states_animal.py`, `cdnn/states_animal_grid.py`, `results/state-survey/`. The sections below are the original report; its bird and Auto animal charts now show the revised files in the idle / Auto state.
 
 ## How the camera decides, and why that matters
 
@@ -123,7 +139,7 @@ On everyday photos (birds that are small in the frame, flocks, partly hidden bir
 
 Upstream is ahead of stock in every condition for all three. Empty frames stay as clean as stock for Animal (88% against 86%) and Vehicle (99% against 99%). The airplane model fires more readily: 93% of empty frames clean against 98.5%, and 77% against 96% three stops under.
 
-**Why no change:** raising or lowering upstream's confidence for these three only trades finds for false alarms along the same curve. For example, lowering the airplane model's confidence by 1.0 gives 77% found and 96% clean, still ahead of stock on finds. There is no setting that is better on both counts, so the upstream files stay as they are.
+**Why no overall change:** raising or lowering upstream's overall confidence for these three only trades finds for false alarms along the same curve. (A later per-box-size search found one exception, the vehicle model's largest box size; see the update section.) For example, lowering the airplane model's confidence by 1.0 gives 77% found and 96% clean, still ahead of stock on finds. There is no setting that is better on both counts, so the upstream files stay as they are.
 
 ## What else was tried
 
@@ -154,7 +170,7 @@ Upstream is ahead of stock in every condition for all three. Empty frames stay a
 | `bench.py`, `bench_cub.py`, `rescore.py`, `analyze.py` | Test runs and scoring for the five accelerator detectors |
 | `cdnn/` | Runner, decoder, tests and adjustment tool for the two Auto detectors |
 | `make_adjusted.py`, `make_adjusted_anchor.py`, `cdnn/make_adjusted_cdnn.py` | Write the adjusted files from the upstream files |
-| `exp_bird_search.py`, `cdnn/states_animal.py`, `cdnn/states_animal_grid.py` | The searches behind the update section |
+| `exp_bird_search.py`, `exp_pcnn_search.py`, `cdnn/states_animal.py`, `cdnn/states_animal_grid.py` | The searches behind the update section |
 | `tnet.py`, `train.py`, `evalkit.py`, `exp_*.py` | The fine-tuning and blending experiments |
 | `results/` | Raw results, compressed |
 
@@ -162,11 +178,12 @@ Recreate the adjusted files from the upstream ones:
 
 ```
 python make_adjusted_anchor.py ../e7_weights/ipu/pcnnp_744_bird.bin ../optimized_models/ipu/PCNNP744_V3.BIN PCNNP744_V3_CAL.BIN 0.75 0.25 0.25 0 0
+E7_FIELDS=13 python make_adjusted_anchor.py ../e7_weights/ipu/pcnnp_750_vehicle.bin ../optimized_models/ipu/PCNNP750.BIN PCNNP750_CAL.BIN 0 -0.5 0 1.0
 python cdnn/make_adjusted_cdnn.py animal  ../optimized_models/neupro_s/QDATA_ANI.BIN QDATA_ANI_CAL.BIN 0,0,4=+0.75 0,1,4=+0.75 1,0,4=-0.25
 python cdnn/make_adjusted_cdnn.py vehicle ../optimized_models/neupro_s/QDATA_VEH.BIN QDATA_VEH_CAL.BIN
 ```
 
-These three commands reproduce `optimized_models/ipu/PCNNP744_V3_CAL.BIN`, `optimized_models/neupro_s/QDATA_ANI_CAL.BIN` and `optimized_models/neupro_s/QDATA_VEH_CAL.BIN` byte for byte (check with `SHA256SUMS.txt`). In this report "ours" for Birds, Auto animal and Auto vehicle means these files.
+These four commands reproduce `optimized_models/ipu/PCNNP744_V3_CAL.BIN`, `optimized_models/ipu/PCNNP750_CAL.BIN`, `optimized_models/neupro_s/QDATA_ANI_CAL.BIN` and `optimized_models/neupro_s/QDATA_VEH_CAL.BIN` byte for byte (check with `SHA256SUMS.txt`). In this report "ours" for Birds, Vehicle, Auto animal and Auto vehicle means these files.
 
 The score tables are read from your own copy of the firmware; no firmware or Nikon model data is in this folder.
 

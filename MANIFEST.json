@@ -187,6 +187,18 @@
       "sha256": "943f6f89c3da241546383c5d0e1eefa3d5a7907597cddf041e5b227d3152992d"
     },
     {
+      "path": "optimized_models/ipu/PCNNP750_CAL.BIN",
+      "group": "optimized_ipu",
+      "model_id": "PCNNP 750 Opt CAL (Host-Threshold Calibrated)",
+      "task": "Vehicle Detection, presence bias +1.0 on the largest box size and -0.5 on the second fine size \u2014 more frame-filling vehicles at the 950 host threshold (offline, see measurement/)",
+      "engine": "EXPEED 7 IPU",
+      "input": "384x256 RGB",
+      "precision": "FP16",
+      "bytes": 1130174,
+      "sha256": "a5f1bb540d83d3dc44338e595feca75d4634e9330ff0986d0fc70d9d7f150d0c",
+      "derived_from": "optimized_models/ipu/PCNNP750.BIN"
+    },
+    {
       "path": "optimized_models/ipu/PCNNP754.BIN",
       "group": "optimized_ipu",
       "model_id": "PCNNP 754 Opt",
