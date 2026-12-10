@@ -115,9 +115,12 @@ Upstream is ahead of stock in every condition for all three. Empty frames stay a
 Recreate the adjusted files from the upstream ones:
 
 ```
-python make_adjusted.py <stock bird model> PCNNP744_V3.BIN 0.5 PCNNP744_V3_plus0.5.BIN
-python cdnn/make_adjusted_cdnn.py   # see its header: animal +0.75, +0.75, 0, +0.25; vehicle -0.75, -1.0, -1.0, -0.5
+python make_adjusted.py ../e7_weights/ipu/pcnnp_744_bird.bin ../optimized_models/ipu/PCNNP744_V3.BIN 0.5 PCNNP744_V3_CAL.BIN
+python cdnn/make_adjusted_cdnn.py animal  ../optimized_models/neupro_s/QDATA_ANI.BIN QDATA_ANI_CAL.BIN 0,0,4=+0.75 0,1,4=+0.75 1,1,4=+0.25
+python cdnn/make_adjusted_cdnn.py vehicle ../optimized_models/neupro_s/QDATA_VEH.BIN QDATA_VEH_CAL.BIN
 ```
+
+These three commands reproduce `optimized_models/ipu/PCNNP744_V3_CAL.BIN`, `optimized_models/neupro_s/QDATA_ANI_CAL.BIN` and `optimized_models/neupro_s/QDATA_VEH_CAL.BIN` byte for byte (check with `SHA256SUMS.txt`). In this report "ours" for Birds, Auto animal (cautious) and Auto vehicle means these files.
 
 The score tables are read from your own copy of the firmware; no firmware or Nikon model data is in this folder.
 
