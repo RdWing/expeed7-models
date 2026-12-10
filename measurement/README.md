@@ -28,7 +28,7 @@ Three things stand out:
 
 After the first version of this report, three more things about how the camera scores detections came to light. The first was traced by the author of the replacement models on Z8 C3.11 and agrees with a static reading of Z6III C2.01; the other two are from the Z6III reading. None is checked on a camera.
 
-1. **Birds mode lowers its thresholds while AF is active** (half-press or AF-ON, not manual focus): bird body 600 and whole bird 400 instead of 800; head and eyes unchanged. The state is latched. In video with full-time AF it is likely the normal state.
+1. **Birds mode lowers its thresholds while AF is active** (half-press or AF-ON held): bird body 600 and whole bird 400 instead of 800; head and eyes unchanged. The state is latched. One focus mode is excluded, and the two readings disagree on which: the Z8 trace takes focus mode value 4 as manual focus, which would make video with full-time AF (AF-F) sit in the lowered state most of the time; the Z6III reading takes the values as 0 = MF, 1 = AF-S, 2 = AF-C, 4 = AF-F, which makes AF-F the excluded mode, so video in AF-F would stay at 800 and the lowered thresholds would apply only while AF is held in AF-S or AF-C. A camera test (Birds, video, AF-F against AF-C with AF held) would settle it.
 2. **Starting to follow something new needs more than being accepted.** In that Birds state a new track needs a body above 700 or a head above 800, and the whole-bird class cannot start one. For people with nothing followed yet: torso above 900, face or head above 800.
 3. **Which detector runs depends on stills or video.** The two Auto-mode files never run in video; there Auto rotates the People, Animal and Vehicle detectors and scores them at Auto's 950. In stills with AF held, the Auto animal file also serves Animal mode (thresholds 900 for animal body and head, 800 for bird body and head) and the Auto vehicle file serves Vehicle mode (950, same as Auto).
 
@@ -48,6 +48,8 @@ The first bird file here (V3 with +0.5 on all five box sizes) was tuned without 
 ![Bird clean, AF active, track start](charts/bird_clean_af_start.svg)
 
 What the search showed: shifting the per-part scores (body, head, eye classes) changes almost nothing, because V3 is already sure which part it sees. Only the presence value matters, and there is one per box size. The smallest size is in effect the eye detector, the next the head, the three coarse ones bodies. False alarms that can start a track come almost entirely from body-sized boxes, so the eye size can be raised a lot and the large body sizes are left alone. The first version's claim of being "almost as quiet as V3" did not hold with AF active (81% against 95%); the revised file is at 90% and finds more eyes. Plain V3 remains the quietest choice.
+
+The "could start a track" column assumes eye boxes cannot start a track. That is not settled. If they can (eye above 800), the column reads: stock 51.6, V2 85.2, V3 96.8, first version 90.2, ours 92.8 (`results/state-survey/eye_start_*.json.gz`).
 
 **Auto animal** (`QDATA_ANI_CAL.BIN`: objectness +0.75, +0.75 on the fine anchors, −0.25 on the first coarse anchor)
 

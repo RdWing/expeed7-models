@@ -21,7 +21,9 @@ INF = 10 ** 6
 # tracked (eyes 800). af_start: what may START a track with the flag (strict >): classes 0 and 4 above 700,
 # head above 800, class 5 never; eyes assumed not to start a track.
 MODES = {'idle': [800, 800, EYE, EYE, 800, 800], 'af': [600, 800, EYE, EYE, 600, 400],
-         'af_track': [600, 800, 800, 800, 600, 400], 'af_start': [701, 801, INF, INF, 701, INF]}
+         'af_track': [600, 800, 800, 800, 600, 400], 'af_start': [701, 801, INF, INF, 701, INF],
+         # same, if eye records can start a track too (their bank is in the track-start loop; not settled)
+         'af_start_eye': [701, 801, 801, 801, 701, INF], 'idle_start_eye': [801, 801, 801, 801, 801, 801]}
 EXT = [8, 16, 1, 1, 8, 8]
 CONDS = ('clean', 'noise', 'dark', 'blur', 'small')
 ANCH = bool(os.environ.get('E7_ANCH'))
